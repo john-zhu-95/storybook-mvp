@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import Button from './components/Button.vue'
+import { computed, ref } from 'vue'
+import { stories } from './stories/registry'
 
-const selectedStory = ref('Button / Default')
+const selectedStoryId = ref(stories[0]?.id ?? '')
 
-const stories = ['Button / Default', 'Button / Primary']
+const selectedStory = computed(() => {
+  return stories.find((story) => story.id === selectedStoryId.value)
+})
 </script>
 
 <template>
   <div class="app-shell">
     <header class="topbar">
       <div class="logo">S</div>
+
       <div>
         <p class="eyebrow">COMPONENT WORKBENCH</p>
         <h1>Storybook Platform</h1>
@@ -25,29 +28,33 @@ const stories = ['Button / Default', 'Button / Primary']
 
         <button
           v-for="story in stories"
-          :key="story"
+          :key="story.id"
           class="story-item"
-          :class="{ active: selectedStory === story }"
-          @click="selectedStory = story"
+          :class="{ active: selectedStoryId === story.id }"
+          @click="selectedStoryId = story.id"
         >
-          ◇ {{ story }}
+          ◇ {{ story.title.split('/').at(-1) }} / {{ story.name }}
         </button>
       </aside>
 
-      <main class="content">
-        <p class="breadcrumb">Components / Button</p>
-        <h2>{{ selectedStory }}</h2>
+      <main class="content" v-if="selectedStory">
+        <p class="breadcrumb">{{ selectedStory.title }}</p>
+        <h2>{{ selectedStory.name }}</h2>
 
         <section class="preview-card">
           <div class="preview-title">Preview</div>
 
           <div class="preview-area">
-            <Button
-  :label="selectedStory.includes('Primary') ? 'Primary button' : 'Default button'"
-  :primary="selectedStory.includes('Primary')"
-/>
+            <component
+              :is="selectedStory.component"
+              v-bind="selectedStory.args"
+            />
           </div>
         </section>
+      </main>
+
+      <main class="content" v-else>
+        <h2>No stories found</h2>
       </main>
     </div>
   </div>
