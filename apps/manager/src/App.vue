@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import Button from './components/Button.vue'
 
 const selectedStory = ref('Button / Default')
 
@@ -41,9 +42,10 @@ const stories = ['Button / Default', 'Button / Primary']
           <div class="preview-title">Preview</div>
 
           <div class="preview-area">
-            <button class="demo-button">
-              {{ selectedStory.includes('Primary') ? 'Primary button' : 'Default button' }}
-            </button>
+            <Button
+  :label="selectedStory.includes('Primary') ? 'Primary button' : 'Default button'"
+  :primary="selectedStory.includes('Primary')"
+/>
           </div>
         </section>
       </main>
