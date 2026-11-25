@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref,watch } from 'vue'
+import { computed, nextTick, ref, watch,toRaw } from 'vue'
 import ControlsPanel from './components/ControlsPanel.vue'
 import { stories } from './stories/registry'
 
+const previewUrl = 'http://localhost:5175'
+const previewFrame = ref<HTMLIFrameElement | null>(null)
 const selectedStoryId = ref(stories[0]?.id ?? '')
 
 const selectedStory = computed(() => {
@@ -11,12 +13,38 @@ const selectedStory = computed(() => {
 
 const storyArgs = ref<Record<string, unknown>>({})
 
+function sendArgsToPreview() {
+  const target = previewFrame.value?.contentWindow
+
+  if (!target || !selectedStory.value) {
+    return
+  }
+  console.log('[manager] send args:', storyArgs.value)
+  target.postMessage(
+    {
+      type: 'UPDATE_ARGS',
+      storyId: selectedStory.value.id,
+      args: structuredClone(toRaw(storyArgs.value)),
+    },
+    previewUrl,
+  )
+}
+
 watch(
   selectedStory,
   (story) => {
     storyArgs.value = story ? { ...story.args } : {}
+    nextTick(sendArgsToPreview)
   },
   { immediate: true },
+)
+
+watch(
+  storyArgs,
+  () => {
+    sendArgsToPreview()
+  },
+  { deep: true },
 )
 </script>
 
@@ -57,11 +85,14 @@ watch(
     <div class="preview-title">Preview</div>
 
     <div class="preview-area">
-      <component
-        :is="selectedStory.component"
-        v-bind="storyArgs"
-      />
-    </div>
+  <iframe
+    ref="previewFrame"
+    class="preview-frame"
+    :src="previewUrl"
+    title="Component preview"
+    @load="sendArgsToPreview"
+  />
+</div>
   </section>
 
   <ControlsPanel
