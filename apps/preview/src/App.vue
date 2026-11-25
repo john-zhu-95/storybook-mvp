@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button } from '@storybook-platform/demo-components'
 import { onMounted, onUnmounted, reactive } from 'vue'
 
 const args = reactive({
@@ -27,11 +28,6 @@ onUnmounted(() => {
   <main class="preview-runtime">
     <p class="runtime-label">PREVIEW RUNTIME</p>
 
-    <button
-      class="preview-button"
-      :class="{ primary: args.primary }"
-    >
-      {{ args.label }}
-    </button>
+    <Button v-bind="args" />
   </main>
 </template>
