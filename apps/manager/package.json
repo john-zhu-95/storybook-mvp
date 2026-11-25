@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@storybook-platform/demo-components": "workspace:*",
     "vue": "^3.5.44"
   },
   "devDependencies": {
