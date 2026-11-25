@@ -1,9 +1,13 @@
 import type { Component } from 'vue'
-
+export interface ArgType {
+    control: 'text' | 'number' | 'boolean' | 'select' | 'color'
+    options?: string[]
+    description?: string
+  }
 export interface StoryMeta {
   title: string
   component: Component
-  argTypes?: Record<string, unknown>
+  argTypes?: Record<string, ArgType>
 }
 
 export interface StoryVariant {
@@ -17,7 +21,7 @@ export interface ResolvedStory {
   name: string
   component: Component
   args: Record<string, unknown>
-  argTypes: Record<string, unknown>
+  argTypes: Record<string, ArgType>
 }
 
 type StoryModule = {

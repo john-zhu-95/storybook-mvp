@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref,watch } from 'vue'
+import ControlsPanel from './components/ControlsPanel.vue'
 import { stories } from './stories/registry'
 
 const selectedStoryId = ref(stories[0]?.id ?? '')
@@ -7,6 +8,16 @@ const selectedStoryId = ref(stories[0]?.id ?? '')
 const selectedStory = computed(() => {
   return stories.find((story) => story.id === selectedStoryId.value)
 })
+
+const storyArgs = ref<Record<string, unknown>>({})
+
+watch(
+  selectedStory,
+  (story) => {
+    storyArgs.value = story ? { ...story.args } : {}
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -41,16 +52,23 @@ const selectedStory = computed(() => {
         <p class="breadcrumb">{{ selectedStory.title }}</p>
         <h2>{{ selectedStory.name }}</h2>
 
-        <section class="preview-card">
-          <div class="preview-title">Preview</div>
+        <section class="preview-layout">
+  <section class="preview-card">
+    <div class="preview-title">Preview</div>
 
-          <div class="preview-area">
-            <component
-              :is="selectedStory.component"
-              v-bind="selectedStory.args"
-            />
-          </div>
-        </section>
+    <div class="preview-area">
+      <component
+        :is="selectedStory.component"
+        v-bind="storyArgs"
+      />
+    </div>
+  </section>
+
+  <ControlsPanel
+    v-model="storyArgs"
+    :arg-types="selectedStory.argTypes"
+  />
+</section>
       </main>
 
       <main class="content" v-else>

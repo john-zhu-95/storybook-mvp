@@ -1,0 +1,126 @@
+<script setup lang="ts">
+import type { ArgType } from '../stories/registry'
+
+const props = defineProps<{
+  argTypes: Record<string, ArgType>
+  modelValue: Record<string, unknown>
+}>()
+
+const emit = defineEmits<{
+  'update:modelValue': [Record<string, unknown>]
+}>()
+
+function updateValue(name: string, value: unknown) {
+  emit('update:modelValue', {
+    ...props.modelValue,
+    [name]: value,
+  })
+}
+
+function handleInput(name: string, config: ArgType, event: Event) {
+  const target = event.target as HTMLInputElement
+  const value = config.control === 'number'
+    ? Number(target.value)
+    : target.value
+
+  updateValue(name, value)
+}
+
+function handleCheckbox(name: string, event: Event) {
+  const target = event.target as HTMLInputElement
+  updateValue(name, target.checked)
+}
+</script>
+
+<template>
+  <aside class="controls-panel">
+    <div class="controls-header">Controls</div>
+
+    <div
+      v-for="(config, name) in argTypes"
+      :key="name"
+      class="control-field"
+    >
+      <label :for="`control-${name}`">{{ name }}</label>
+
+      <input
+        v-if="config.control === 'text' || config.control === 'number' || config.control === 'color'"
+        :id="`control-${name}`"
+        :type="config.control === 'number' ? 'number' : config.control"
+        :value="modelValue[name]"
+        @input="handleInput(name, config, $event)"
+      />
+
+      <input
+        v-else-if="config.control === 'boolean'"
+        :id="`control-${name}`"
+        type="checkbox"
+        :checked="Boolean(modelValue[name])"
+        @change="handleCheckbox(name, $event)"
+      />
+
+      <select
+        v-else-if="config.control === 'select'"
+        :id="`control-${name}`"
+        :value="modelValue[name]"
+        @change="handleInput(name, config, $event)"
+      >
+        <option
+          v-for="option in config.options"
+          :key="option"
+          :value="option"
+        >
+          {{ option }}
+        </option>
+      </select>
+    </div>
+  </aside>
+</template>
+
+<style scoped>
+.controls-panel {
+  width: 260px;
+  border: 1px solid #263243;
+  border-radius: 10px;
+  background: #111923;
+}
+
+.controls-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid #263243;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.control-field {
+  display: grid;
+  gap: 7px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #202b39;
+}
+
+.control-field:last-child {
+  border-bottom: 0;
+}
+
+.control-field label {
+  color: #9baabd;
+  font-size: 12px;
+}
+
+.control-field input:not([type='checkbox']),
+.control-field select {
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid #304055;
+  border-radius: 6px;
+  outline: none;
+  color: #e7edf5;
+  background: #0d131c;
+}
+
+.control-field input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+</style>

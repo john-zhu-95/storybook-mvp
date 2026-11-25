@@ -146,3 +146,14 @@ h2 {
   min-height: 330px;
   background: #f4f8fb;
 }
+
+.preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 18px;
+  max-width: 1180px;
+}
+
+.preview-layout .preview-card {
+  max-width: none;
+}
