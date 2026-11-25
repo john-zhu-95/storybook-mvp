@@ -1,0 +1,7 @@
+export interface UpdateArgsMessage {
+    type: 'UPDATE_ARGS'
+    storyId: string
+    args: Record<string, unknown>
+  }
+  
+  export type ManagerToPreviewMessage = UpdateArgsMessage

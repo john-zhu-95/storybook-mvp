@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@storybook-platform/demo-components'
+import type { UpdateArgsMessage } from '@storybook-platform/core'
 import { onMounted, onUnmounted, reactive } from 'vue'
 
 const args = reactive({
@@ -7,8 +8,17 @@ const args = reactive({
   primary: false,
 })
 
+function isUpdateArgsMessage(
+  value: unknown,
+): value is UpdateArgsMessage {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { type?: unknown }).type === 'UPDATE_ARGS'
+  )
+}
 function handleMessage(event: MessageEvent) {
-  if (event.data?.type !== 'UPDATE_ARGS') {
+  if (!isUpdateArgsMessage(event.data)) {
     return
   }
 

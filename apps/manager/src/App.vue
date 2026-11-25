@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch,toRaw } from 'vue'
 import ControlsPanel from './components/ControlsPanel.vue'
 import { stories } from './stories/registry'
+import type { UpdateArgsMessage } from '@storybook-platform/core'
 
 const previewUrl = 'http://localhost:5175'
 const previewFrame = ref<HTMLIFrameElement | null>(null)
@@ -20,14 +21,12 @@ function sendArgsToPreview() {
     return
   }
   console.log('[manager] send args:', storyArgs.value)
-  target.postMessage(
-    {
-      type: 'UPDATE_ARGS',
-      storyId: selectedStory.value.id,
-      args: structuredClone(toRaw(storyArgs.value)),
-    },
-    previewUrl,
-  )
+  const message: UpdateArgsMessage = {
+    type: 'UPDATE_ARGS',
+    storyId: selectedStory.value.id,
+    args: structuredClone(toRaw(storyArgs.value)),
+  }
+  target.postMessage(message, previewUrl)
 }
 
 watch(
