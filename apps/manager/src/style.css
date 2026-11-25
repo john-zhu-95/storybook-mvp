@@ -157,3 +157,11 @@ h2 {
 .preview-layout .preview-card {
   max-width: none;
 }
+
+.preview-frame {
+  display: block;
+  width: 100%;
+  min-height: 330px;
+  border: 0;
+  background: #f4f8fb;
+}
