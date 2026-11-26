@@ -56,6 +56,17 @@ replaceArgs({
 
 onMounted(() => {
   window.addEventListener('message', handleMessage)
+
+  const parentOrigin = document.referrer
+    ? new URL(document.referrer).origin
+    : '*'
+
+  window.parent.postMessage(
+    {
+      type: 'PREVIEW_READY',
+    },
+    parentOrigin,
+  )
 })
 
 onUnmounted(() => {

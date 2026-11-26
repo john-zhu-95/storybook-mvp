@@ -5,3 +5,9 @@ export interface UpdateArgsMessage {
   }
   
   export type ManagerToPreviewMessage = UpdateArgsMessage
+
+  export interface PreviewReadyMessage {
+    type: 'PREVIEW_READY'
+  }
+  
+  export type PreviewToManagerMessage = PreviewReadyMessage

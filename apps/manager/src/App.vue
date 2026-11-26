@@ -1,8 +1,31 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch,toRaw } from 'vue'
+import {
+  computed,
+  nextTick,
+  onMounted,
+  onUnmounted,
+  ref,
+  toRaw,
+  watch,
+} from 'vue'
 import ControlsPanel from './components/ControlsPanel.vue'
 import { stories } from './stories/registry'
 import type { UpdateArgsMessage } from '@storybook-platform/core'
+
+const previewReady = ref(false)
+
+function handlePreviewMessage(event: MessageEvent<unknown>) {
+  if (
+    typeof event.data !== 'object' ||
+    event.data === null ||
+    (event.data as { type?: unknown }).type !== 'PREVIEW_READY'
+  ) {
+    return
+  }
+
+  previewReady.value = true
+  sendArgsToPreview()
+}
 
 const previewUrl = 'http://localhost:5175'
 const previewFrame = ref<HTMLIFrameElement | null>(null)
@@ -15,12 +38,15 @@ const selectedStory = computed(() => {
 const storyArgs = ref<Record<string, unknown>>({})
 
 function sendArgsToPreview() {
+  if (!previewReady.value) {
+    return
+  }
+
   const target = previewFrame.value?.contentWindow
 
   if (!target || !selectedStory.value) {
     return
   }
-  console.log('[manager] send args:', storyArgs.value)
   const message: UpdateArgsMessage = {
     type: 'UPDATE_ARGS',
     storyId: selectedStory.value.id,
@@ -28,7 +54,13 @@ function sendArgsToPreview() {
   }
   target.postMessage(message, previewUrl)
 }
+onMounted(() => {
+  window.addEventListener('message', handlePreviewMessage)
+})
 
+onUnmounted(() => {
+  window.removeEventListener('message', handlePreviewMessage)
+})
 watch(
   selectedStory,
   (story) => {
