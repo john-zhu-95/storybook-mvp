@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
-import type { Component } from 'vue'
 import type { UpdateArgsMessage } from '@storybook-platform/core'
-import { Button } from '@storybook-platform/demo-components'
+import { storyComponents } from '@storybook-platform/demo-components'
 
 const storyId = ref('components/button--default')
 
@@ -12,10 +11,7 @@ const args = reactive<Record<string, unknown>>({
   size: 'medium',
 })
 
-const storyComponents: Record<string, Component> = {
-  'components/button--default': Button,
-  'components/button--primary': Button,
-}
+
 
 const currentComponent = computed(() => {
   return storyComponents[storyId.value]
