@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ArgType } from '../stories/registry'
+import type { ArgType } from '@storybook-platform/core'
 
 const props = defineProps<{
   argTypes: Record<string, ArgType>

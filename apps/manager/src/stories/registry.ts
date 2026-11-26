@@ -1,9 +1,5 @@
 import type { Component } from 'vue'
-export interface ArgType {
-    control: 'text' | 'number' | 'boolean' | 'select' | 'color'
-    options?: string[]
-    description?: string
-  }
+import type { ArgType } from '@storybook-platform/core'
 export interface StoryMeta {
   title: string
   component: Component

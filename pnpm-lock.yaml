@@ -74,6 +74,9 @@ importers:
 
   packages/demo-components:
     dependencies:
+      '@storybook-platform/core':
+        specifier: workspace:*
+        version: link:../core
       vue:
         specifier: ^3.5.44
         version: 3.5.46(typescript@6.0.3)

@@ -6,9 +6,7 @@ import { storyManifest } from '@storybook-platform/demo-components'
 const storyId = ref('components/button--default')
 
 const args = reactive<Record<string, unknown>>({
-  label: 'Preview button',
-  primary: false,
-  size: 'medium',
+  ...storyManifest['components/button--default'].args,
 })
 
 
@@ -30,14 +28,30 @@ function isUpdateArgsMessage(
     (value as { type?: unknown }).type === 'UPDATE_ARGS'
   )
 }
+function replaceArgs(nextArgs: Record<string, unknown>) {
+  Object.keys(args).forEach((key) => {
+    delete args[key]
+  })
 
+  Object.assign(args, nextArgs)
+}
 function handleMessage(event: MessageEvent<unknown>) {
   if (!isUpdateArgsMessage(event.data)) {
     return
   }
 
   storyId.value = event.data.storyId
-  Object.assign(args, event.data.args)
+
+const story = storyManifest[storyId.value]
+
+if (!story) {
+  return
+}
+
+replaceArgs({
+  ...story.args,
+  ...event.data.args,
+})
 }
 
 onMounted(() => {
