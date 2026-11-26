@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import type { UpdateArgsMessage } from '@storybook-platform/core'
-import { storyComponents } from '@storybook-platform/demo-components'
+import { storyManifest } from '@storybook-platform/demo-components'
 
 const storyId = ref('components/button--default')
 
@@ -13,8 +13,12 @@ const args = reactive<Record<string, unknown>>({
 
 
 
+const currentStory = computed(() => {
+  return storyManifest[storyId.value]
+})
+
 const currentComponent = computed(() => {
-  return storyComponents[storyId.value]
+  return currentStory.value?.component
 })
 
 function isUpdateArgsMessage(
