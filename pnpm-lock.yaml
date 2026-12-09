@@ -10,6 +10,9 @@ importers:
 
   apps/manager:
     dependencies:
+      '@storybook-platform/compiler':
+        specifier: workspace:*
+        version: link:../../packages/compiler
       '@storybook-platform/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -70,7 +73,14 @@ importers:
         specifier: ^3.3.14
         version: 3.3.14(typescript@6.0.3)
 
-  packages/compiler: {}
+  packages/compiler:
+    dependencies:
+      '@storybook-platform/core':
+        specifier: workspace:*
+        version: link:../core
+      vue:
+        specifier: ^3.5.46
+        version: 3.5.46(typescript@6.0.3)
 
   packages/core: {}
 
