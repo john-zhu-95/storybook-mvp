@@ -34,6 +34,7 @@ const modules: StoryModules = {
         primary: true,
       },
     },
+    Minimal: {},
   },
 }
 
@@ -41,7 +42,7 @@ describe('compileStories', () => {
   it('compiles story variants into a manifest', () => {
     const stories = compileStories(modules)
 
-    expect(stories).toHaveLength(2)
+    expect(stories).toHaveLength(3)
 
     expect(stories[0]).toMatchObject({
       id: 'components/button--default',
@@ -76,4 +77,24 @@ describe('compileStories', () => {
       },
     })
   })
+
+  it('uses safe defaults for minimal stories', () => {
+    const stories = compileStories(modules)
+    const story = stories.find((item) => item.name === 'Minimal')
+  
+    expect(story).toMatchObject({
+      id: 'components/button--minimal',
+      name: 'Minimal',
+      args: {},
+      argTypes: {
+        label: {
+          control: 'text',
+        },
+        primary: {
+          control: 'boolean',
+        },
+      },
+    })
+  })
 })
+
