@@ -1,0 +1,23 @@
+import type { Component } from 'vue'
+import type { ArgType } from '@storybook-platform/core'
+
+export interface StoryModule {
+  default: {
+    title: string
+    component: Component
+    argTypes?: Record<string, ArgType>
+  }
+
+  [storyName: string]: unknown
+}
+
+export interface CompiledStory {
+  id: string
+  title: string
+  name: string
+  component: Component
+  args: Record<string, unknown>
+  argTypes: Record<string, ArgType>
+}
+
+export type StoryModules = Record<string, StoryModule>
