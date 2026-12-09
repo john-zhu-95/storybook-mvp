@@ -1,0 +1,79 @@
+import type { Component } from 'vue'
+import { describe, expect, it } from 'vitest'
+import { compileStories } from './compile'
+import type { StoryModules } from './types'
+
+const Button = {} as Component
+
+const modules: StoryModules = {
+  './Button.stories.ts': {
+    default: {
+      title: 'Components/Button',
+      component: Button,
+      argTypes: {
+        label: {
+          control: 'text',
+        },
+        primary: {
+          control: 'boolean',
+        },
+      },
+    },
+
+    Default: {
+      args: {
+        label: '默认按钮',
+        primary: false,
+      },
+    },
+
+    Primary: {
+      name: 'Primary',
+      args: {
+        label: '主要按钮',
+        primary: true,
+      },
+    },
+  },
+}
+
+describe('compileStories', () => {
+  it('compiles story variants into a manifest', () => {
+    const stories = compileStories(modules)
+
+    expect(stories).toHaveLength(2)
+
+    expect(stories[0]).toMatchObject({
+      id: 'components/button--default',
+      title: 'Components/Button',
+      name: 'Default',
+      args: {
+        label: '默认按钮',
+        primary: false,
+      },
+    })
+
+    expect(stories[1]).toMatchObject({
+      id: 'components/button--primary',
+      title: 'Components/Button',
+      name: 'Primary',
+      args: {
+        label: '主要按钮',
+        primary: true,
+      },
+    })
+  })
+
+  it('keeps argTypes from story metadata', () => {
+    const [story] = compileStories(modules)
+
+    expect(story.argTypes).toEqual({
+      label: {
+        control: 'text',
+      },
+      primary: {
+        control: 'boolean',
+      },
+    })
+  })
+})
