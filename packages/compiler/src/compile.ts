@@ -7,18 +7,17 @@ import type {
   
   function createStoryId(title: string, name: string) {
     const normalizedTitle = title
+      .trim()
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+      .replace(/\s+/g, '-')
   
     const normalizedName = name
+      .trim()
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+      .replace(/\s+/g, '-')
   
     return `${normalizedTitle}--${normalizedName}`
   }
-  
   export function compileStories(
     modules: StoryModules,
   ): CompiledStory[] {
