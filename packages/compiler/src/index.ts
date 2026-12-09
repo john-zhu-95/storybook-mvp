@@ -1,5 +1,8 @@
+export { compileStories } from './compile'
+
 export type {
-    CompiledStory,
-    StoryModule,
-    StoryModules,
-  } from './types'
+  CompiledStory,
+  StoryModule,
+  StoryModules,
+  StoryVariant,
+} from './types'
