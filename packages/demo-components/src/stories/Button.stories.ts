@@ -1,0 +1,41 @@
+import Button from '../Button.vue'
+
+export default {
+  title: 'Components/Button',
+  component: Button,
+  argTypes: {
+    label: {
+      control: 'text',
+      description: '按钮显示的文字',
+    },
+    primary: {
+      control: 'boolean',
+      description: '是否使用主要按钮样式',
+    },
+    size: {
+      control: 'select',
+      options: ['small', 'medium', 'large'],
+      description: '按钮尺寸',
+    },
+  },
+}
+
+export const Default = {
+  name: 'Default',
+  args: {
+    label: '默认按钮',
+    primary: false,
+    size: 'medium',
+  },
+}
+
+export const Primary = {
+  name: 'Primary',
+  args: {
+    label: '主要按钮',
+    primary: true,
+    size: 'medium',
+  },
+}
+
+export const Minimal = {}
