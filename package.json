@@ -6,8 +6,8 @@
     "scripts": {
       "dev": "concurrently -n manager,preview -c cyan,green \"pnpm --filter manager dev -- --port 5173\" \"pnpm --filter preview dev\"",
       "test": "pnpm --filter @storybook-platform/compiler test",
-      "type-check": "pnpm --filter manager run type-check",
-      "build": "pnpm --filter preview run build"
+      "type-check": "pnpm --filter manager run type-check && pnpm --filter preview run type-check",
+      "build": "pnpm --filter manager run build && pnpm --filter preview run build"
     },
     "devDependencies": {
       "concurrently": "^9.0.0",
