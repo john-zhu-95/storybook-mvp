@@ -96,6 +96,7 @@ onUnmounted(() => {
       :is="currentComponent"
       v-bind="args"
       @click="sendComponentEvent('click')"
+      @input="sendComponentEvent('input')"
     />
 
     <p v-else class="error-message">

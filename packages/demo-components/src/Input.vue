@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const emit = defineEmits<{
+  input: [event: Event]
+}>()
 withDefaults(
   defineProps<{
     modelValue?: string
@@ -19,6 +22,7 @@ withDefaults(
     :value="modelValue"
     :placeholder="placeholder"
     :disabled="disabled"
+    @input="emit('input', $event)"
   />
 </template>
 
