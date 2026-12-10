@@ -10,9 +10,18 @@ import {
 } from 'vue'
 import ControlsPanel from './components/ControlsPanel.vue'
 import { stories } from './stories/registry'
-import type { UpdateArgsMessage } from '@storybook-platform/core'
+import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platform/core'
 
 const previewReady = ref(false)
+
+interface EventLog {
+  id: number
+  storyId: string
+  eventName: string
+  time: string
+}
+
+const eventLogs = ref<EventLog[]>([])
 
 const searchQuery = ref('')
 
@@ -30,7 +39,29 @@ const filteredStories = computed(() => {
   })
 })
 
+function isComponentEventMessage(
+  value: unknown,
+): value is ComponentEventMessage {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { type?: unknown }).type === 'COMPONENT_EVENT'
+  )
+}
+
 function handlePreviewMessage(event: MessageEvent<unknown>) {
+  if (isComponentEventMessage(event.data)) {
+    eventLogs.value.unshift({
+      id: Date.now(),
+      storyId: event.data.storyId,
+      eventName: event.data.eventName,
+      time: new Date().toLocaleTimeString(),
+    })
+
+    eventLogs.value = eventLogs.value.slice(0, 20)
+    return
+  }
+
   if (
     typeof event.data !== 'object' ||
     event.data === null ||
@@ -108,21 +139,12 @@ watch(
 
     <div class="workspace">
       <aside class="sidebar">
-        <input
-  v-model="searchQuery"
-  class="search"
-  placeholder="搜索组件"
-/>
+        <input v-model="searchQuery" class="search" placeholder="搜索组件" />
 
         <p class="section-title">COMPONENTS</p>
 
-        <button
-          v-for="story in filteredStories"
-          :key="story.id"
-          class="story-item"
-          :class="{ active: selectedStoryId === story.id }"
-          @click="selectedStoryId = story.id"
-        >
+        <button v-for="story in filteredStories" :key="story.id" class="story-item"
+          :class="{ active: selectedStoryId === story.id }" @click="selectedStoryId = story.id">
           ◇ {{ story.title.split('/').at(-1) }} / {{ story.name }}
         </button>
       </aside>
@@ -132,25 +154,34 @@ watch(
         <h2>{{ selectedStory.name }}</h2>
 
         <section class="preview-layout">
-  <section class="preview-card">
-    <div class="preview-title">Preview</div>
+          <section class="preview-card">
+            <div class="preview-title">Preview</div>
 
-    <div class="preview-area">
-  <iframe
-    ref="previewFrame"
-    class="preview-frame"
-    :src="previewUrl"
-    title="Component preview"
-    @load="sendArgsToPreview"
-  />
-</div>
-  </section>
+            <div class="preview-area">
+              <iframe ref="previewFrame" class="preview-frame" :src="previewUrl" title="Component preview"
+                @load="sendArgsToPreview" />
+            </div>
+          </section>
 
-  <ControlsPanel
-    v-model="storyArgs"
-    :arg-types="selectedStory.argTypes"
-  />
-</section>
+          <ControlsPanel v-model="storyArgs" :arg-types="selectedStory.argTypes" />
+        </section>
+        <section class="events-panel">
+          <div class="events-header">
+            <span>Events</span>
+            <button v-if="eventLogs.length" class="clear-events" @click="eventLogs = []">
+              Clear
+            </button>
+          </div>
+
+          <p v-if="!eventLogs.length" class="empty-events">
+            点击组件后，事件会显示在这里
+          </p>
+
+          <div v-for="event in eventLogs" :key="event.id" class="event-row">
+            <code>{{ event.eventName }}</code>
+            <span>{{ event.time }}</span>
+          </div>
+        </section>
       </main>
 
       <main class="content" v-else>

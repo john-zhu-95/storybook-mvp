@@ -9,5 +9,14 @@ export interface UpdateArgsMessage {
   export interface PreviewReadyMessage {
     type: 'PREVIEW_READY'
   }
+
+  export interface ComponentEventMessage {
+    type: 'COMPONENT_EVENT'
+    storyId: string
+    eventName: string
+  }
   
-  export type PreviewToManagerMessage = PreviewReadyMessage
+  export type PreviewToManagerMessage =
+    | PreviewReadyMessage
+    | ComponentEventMessage
+  

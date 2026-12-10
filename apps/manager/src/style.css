@@ -165,3 +165,53 @@ h2 {
   border: 0;
   background: #f4f8fb;
 }
+
+.events-panel {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  border: 1px solid #263243;
+  border-radius: 10px;
+  background: #111923;
+}
+
+.events-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #263243;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.clear-events {
+  border: 0;
+  color: #75e0c2;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.empty-events {
+  margin: 0;
+  padding: 18px 16px;
+  color: #7b8ba0;
+  font-size: 13px;
+}
+
+.event-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border-bottom: 1px solid #202b39;
+  color: #aebaca;
+  font-size: 12px;
+}
+
+.event-row:last-child {
+  border-bottom: 0;
+}
+
+.event-row code {
+  color: #75e0c2;
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
-import type { UpdateArgsMessage } from '@storybook-platform/core'
+import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platform/core'
 import { storyManifest } from '@storybook-platform/demo-components'
 
 const storyId = ref('components/button--default')
@@ -34,6 +34,19 @@ function replaceArgs(nextArgs: Record<string, unknown>) {
   })
 
   Object.assign(args, nextArgs)
+}
+function sendComponentEvent(eventName: string) {
+  const parentOrigin = document.referrer
+    ? new URL(document.referrer).origin
+    : '*'
+
+  const message: ComponentEventMessage = {
+    type: 'COMPONENT_EVENT',
+    storyId: storyId.value,
+    eventName,
+  }
+
+  window.parent.postMessage(message, parentOrigin)
 }
 function handleMessage(event: MessageEvent<unknown>) {
   if (!isUpdateArgsMessage(event.data)) {
@@ -82,6 +95,7 @@ onUnmounted(() => {
       v-if="currentComponent"
       :is="currentComponent"
       v-bind="args"
+      @click="sendComponentEvent('click')"
     />
 
     <p v-else class="error-message">

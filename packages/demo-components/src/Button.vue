@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
 withDefaults(
   defineProps<{
     label?: string
@@ -17,6 +20,7 @@ withDefaults(
   <button
     class="button"
     :class="[`button-${size}`, { primary }]"
+    @click="emit('click', $event)"
   >
     {{ label }}
   </button>
