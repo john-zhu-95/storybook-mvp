@@ -8,7 +8,7 @@
       "test": "pnpm --filter @storybook-platform/compiler test",
       "type-check": "pnpm --filter manager run type-check && pnpm --filter preview run type-check",
      "build": "pnpm --filter manager run build && pnpm --filter preview run build && node scripts/copy-preview.mjs",
-    "preview:static": "pnpm --filter manager exec vite preview --port 5180 --build-static"
+    "preview:static": "pnpm --filter manager exec vite preview --port 5180"
     },
     "devDependencies": {
       "concurrently": "^9.0.0",
