@@ -1,20 +1,22 @@
 {
-    "name": "storybook-platform",
-    "private": true,
-    "version": "0.1.0",
-    "packageManager": "pnpm@10.23.0",
-    "scripts": {
-      "dev": "concurrently -n manager,preview -c cyan,green \"pnpm --filter manager dev -- --port 5173\" \"pnpm --filter preview dev\"",
-      "test": "pnpm --filter @storybook-platform/compiler test",
-      "type-check": "pnpm --filter manager run type-check && pnpm --filter preview run type-check",
-     "build": "pnpm --filter manager run build && pnpm --filter preview run build && node scripts/copy-preview.mjs",
-    "preview:static": "pnpm --filter manager exec vite preview --port 5180"
-    },
-    "devDependencies": {
-      "concurrently": "^9.0.0",
-      "vitest": "^5.1.2"
-    },
-    "volta": {
-      "node": "22.23.2"
-    }
+  "name": "storybook-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.23.0",
+  "scripts": {
+    "dev": "concurrently -n manager,preview -c cyan,green \"pnpm --filter manager dev -- --port 5173\" \"pnpm --filter preview dev\"",
+    "test": "pnpm --filter @storybook-platform/compiler test",
+    "type-check": "pnpm --filter manager run type-check && pnpm --filter preview run type-check",
+    "build": "pnpm --filter manager run build && pnpm --filter preview run build && node scripts/copy-preview.mjs",
+    "preview:static": "pnpm --filter manager exec vite preview --port 5180",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^9.0.0",
+    "vitest": "^5.1.2"
+  },
+  "volta": {
+    "node": "22.23.2"
   }
+}
