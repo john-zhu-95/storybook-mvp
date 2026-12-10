@@ -14,6 +14,22 @@ import type { UpdateArgsMessage } from '@storybook-platform/core'
 
 const previewReady = ref(false)
 
+const searchQuery = ref('')
+
+const filteredStories = computed(() => {
+  const keyword = searchQuery.value.trim().toLowerCase()
+
+  if (!keyword) {
+    return stories
+  }
+
+  return stories.filter((story) => {
+    return `${story.title} ${story.name}`
+      .toLowerCase()
+      .includes(keyword)
+  })
+})
+
 function handlePreviewMessage(event: MessageEvent<unknown>) {
   if (
     typeof event.data !== 'object' ||
@@ -92,12 +108,16 @@ watch(
 
     <div class="workspace">
       <aside class="sidebar">
-        <input class="search" placeholder="搜索组件" />
+        <input
+  v-model="searchQuery"
+  class="search"
+  placeholder="搜索组件"
+/>
 
         <p class="section-title">COMPONENTS</p>
 
         <button
-          v-for="story in stories"
+          v-for="story in filteredStories"
           :key="story.id"
           class="story-item"
           :class="{ active: selectedStoryId === story.id }"
