@@ -1,4 +1,5 @@
 import Button from '../Button.vue'
+import docs from '../docs/Button.md?raw'
 
 export default {
   title: 'Components/Button',
@@ -18,6 +19,7 @@ export default {
       description: '按钮尺寸',
     },
   },
+  docs
 }
 
 export const Default = {

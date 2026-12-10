@@ -36,6 +36,7 @@ import type {
             component: meta.component,
             args: variant.args ?? {},
             argTypes: meta.argTypes ?? {},
+            docs: meta.docs ?? '',
           }
         })
     })
