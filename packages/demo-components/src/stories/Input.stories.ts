@@ -1,4 +1,5 @@
 import Input from '../Input.vue'
+import docs from '../docs/Input.md?raw'
 
 export default {
   title: 'Components/Input',
@@ -17,6 +18,7 @@ export default {
       description: '是否禁用输入框',
     },
   },
+  docs: docs,
 }
 
 export const Default = {
