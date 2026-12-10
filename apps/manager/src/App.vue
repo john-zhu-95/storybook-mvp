@@ -111,6 +111,7 @@ onUnmounted(() => {
 watch(
   selectedStory,
   (story) => {
+    eventLogs.value = []
     storyArgs.value = story ? { ...story.args } : {}
     nextTick(sendArgsToPreview)
   },
@@ -124,6 +125,8 @@ watch(
   },
   { deep: true },
 )
+
+
 </script>
 
 <template>
