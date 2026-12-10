@@ -90,6 +90,9 @@ importers:
 
   packages/demo-components:
     dependencies:
+      '@storybook-platform/compiler':
+        specifier: workspace:*
+        version: link:../compiler
       '@storybook-platform/core':
         specifier: workspace:*
         version: link:../core
