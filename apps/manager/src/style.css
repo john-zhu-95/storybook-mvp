@@ -215,3 +215,59 @@ h2 {
 .event-row code {
   color: #75e0c2;
 }
+
+.docs-card {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  border: 1px solid #263243;
+  border-radius: 10px;
+  background: #111923;
+}
+
+.docs-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid #263243;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.docs-content {
+  padding: 24px;
+  color: #c4cfdb;
+  line-height: 1.7;
+}
+
+.docs-content h1,
+.docs-content h2,
+.docs-content h3 {
+  color: #e7edf5;
+}
+
+.docs-content h1 {
+  margin-top: 0;
+  font-size: 26px;
+}
+
+.docs-content h2 {
+  margin-top: 24px;
+  font-size: 18px;
+}
+
+.docs-content code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #75e0c2;
+  background: #0d131c;
+}
+
+.docs-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.docs-content th,
+.docs-content td {
+  padding: 9px 12px;
+  border: 1px solid #304055;
+  text-align: left;
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { marked } from 'marked'
 import {
   computed,
   nextTick,
@@ -80,6 +81,18 @@ const selectedStoryId = ref(stories[0]?.id ?? '')
 
 const selectedStory = computed(() => {
   return stories.find((story) => story.id === selectedStoryId.value)
+})
+
+const renderedDocs = computed(() => {
+  const docs = selectedStory.value?.docs ?? ''
+
+  if (!docs) {
+    return ''
+  }
+
+  return marked.parse(docs, {
+    async: false,
+  })
 })
 
 const storyArgs = ref<Record<string, unknown>>({})
@@ -185,6 +198,19 @@ watch(
             <span>{{ event.time }}</span>
           </div>
         </section>
+        <section
+  v-if="renderedDocs"
+  class="docs-card"
+>
+  <div class="docs-header">
+    Documentation
+  </div>
+
+  <article
+    class="docs-content"
+    v-html="renderedDocs"
+  />
+</section>
       </main>
 
       <main class="content" v-else>
