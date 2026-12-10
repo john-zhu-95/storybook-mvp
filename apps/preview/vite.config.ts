@@ -1,8 +1,8 @@
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/preview/' : '/',
   plugins: [vue()],
   server: {
     port: 5175,
@@ -12,4 +12,4 @@ export default defineConfig({
     port: 5175,
     strictPort: true,
   },
-})
+}))

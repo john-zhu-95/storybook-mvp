@@ -75,7 +75,13 @@ function handlePreviewMessage(event: MessageEvent<unknown>) {
   sendArgsToPreview()
 }
 
-const previewUrl = 'http://localhost:5175'
+const previewSrc = import.meta.env.DEV
+  ? 'http://localhost:5175'
+  : '/preview/'
+
+const previewOrigin = import.meta.env.DEV
+  ? new URL(previewSrc).origin
+  : window.location.origin
 const previewFrame = ref<HTMLIFrameElement | null>(null)
 const selectedStoryId = ref(stories[0]?.id ?? '')
 
@@ -112,7 +118,7 @@ function sendArgsToPreview() {
     storyId: selectedStory.value.id,
     args: structuredClone(toRaw(storyArgs.value)),
   }
-  target.postMessage(message, previewUrl)
+  target.postMessage(message, previewOrigin)
 }
 onMounted(() => {
   window.addEventListener('message', handlePreviewMessage)
@@ -174,7 +180,7 @@ watch(
             <div class="preview-title">Preview</div>
 
             <div class="preview-area">
-              <iframe ref="previewFrame" class="preview-frame" :src="previewUrl" title="Component preview"
+              <iframe ref="previewFrame" class="preview-frame" :src="previewSrc" title="Component preview"
                 @load="sendArgsToPreview" />
             </div>
           </section>
