@@ -16,6 +16,21 @@ import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platfo
 const previewReady = ref(false)
 const previewScale = ref(1)
 
+const sourceCopied = ref(false)
+
+async function copySource() {
+  if (!selectedStory.value?.source) {
+    return
+  }
+
+  await navigator.clipboard.writeText(selectedStory.value.source)
+  sourceCopied.value = true
+
+  window.setTimeout(() => {
+    sourceCopied.value = false
+  }, 1500)
+}
+
 interface EventLog {
   id: number
   storyId: string
@@ -265,9 +280,13 @@ watch(selectedStoryId, (storyId) => {
   v-if="renderedDocs"
   class="docs-card"
 >
-  <div class="docs-header">
-    Documentation
-  </div>
+<div class="docs-header source-header">
+  <span>Source</span>
+
+  <button type="button" @click="copySource">
+    {{ sourceCopied ? 'Copied' : 'Copy' }}
+  </button>
+</div>
 
   <article
     class="docs-content"
@@ -299,6 +318,14 @@ watch(selectedStoryId, (storyId) => {
       <span>{{ config.description || '-' }}</span>
     </div>
   </div>
+</section>
+<section
+  v-if="selectedStory.source"
+  class="docs-card source-card"
+>
+  <div class="docs-header">Source</div>
+
+  <pre class="source-code"><code>{{ selectedStory.source }}</code></pre>
 </section>
       </main>
 

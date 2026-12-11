@@ -339,3 +339,34 @@ h2 {
   transform-origin: center;
   transition: transform 160ms ease;
 }
+
+.source-code {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  color: #c5d4e8;
+  background: #0d131c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.source-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.source-header button {
+  padding: 4px 8px;
+  border: 1px solid #304055;
+  border-radius: 5px;
+  color: #b9c7d9;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.source-header button:hover {
+  color: #ffffff;
+  border-color: #6f8fb8;
+}
