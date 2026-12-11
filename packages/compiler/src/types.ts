@@ -7,6 +7,7 @@ export interface StoryModule {
     component: Component
     argTypes?: Record<string, ArgType>
     docs?: string
+    source?: string
   }
 
   [storyName: string]: unknown
@@ -20,6 +21,7 @@ export interface CompiledStory {
   args: Record<string, unknown>
   argTypes: Record<string, ArgType>
   docs?: string
+  source?: string
 }
 
 export interface StoryVariant {

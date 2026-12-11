@@ -10,4 +10,26 @@ const modules = import.meta.glob<StoryModule>(
   },
 )
 
-export const stories = compileStories(modules)
+const sources = import.meta.glob<string>(
+  '../../../../packages/demo-components/src/stories/*.stories.ts',
+  {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+  },
+)
+
+const modulesWithSource = Object.fromEntries(
+  Object.entries(modules).map(([path, module]) => [
+    path,
+    {
+      ...module,
+      default: {
+        ...module.default,
+        source: sources[path] ?? '',
+      },
+    },
+  ]),
+)
+
+export const stories = compileStories(modulesWithSource)
