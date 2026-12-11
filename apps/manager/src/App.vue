@@ -40,6 +40,23 @@ const filteredStories = computed(() => {
   })
 })
 
+const groupedStories = computed(() => {
+  const groups = new Map<string, typeof stories>()
+
+  for (const story of filteredStories.value) {
+    const groupName = story.title.split('/').at(-1) ?? story.title
+    const group = groups.get(groupName) ?? []
+
+    group.push(story)
+    groups.set(groupName, group)
+  }
+
+  return Array.from(groups, ([name, items]) => ({
+    name,
+    stories: items,
+  }))
+})
+
 function isComponentEventMessage(
   value: unknown,
 ): value is ComponentEventMessage {
@@ -165,10 +182,23 @@ watch(
 
         <p class="section-title">COMPONENTS</p>
 
-        <button v-for="story in filteredStories" :key="story.id" class="story-item"
-          :class="{ active: selectedStoryId === story.id }" @click="selectedStoryId = story.id">
-          ◇ {{ story.title.split('/').at(-1) }} / {{ story.name }}
-        </button>
+        <div
+  v-for="group in groupedStories"
+  :key="group.name"
+  class="story-group"
+>
+  <p class="group-title">{{ group.name }}</p>
+
+  <button
+    v-for="story in group.stories"
+    :key="story.id"
+    class="story-item"
+    :class="{ active: selectedStoryId === story.id }"
+    @click="selectedStoryId = story.id"
+  >
+    {{ story.name }}
+  </button>
+</div>
       </aside>
 
       <main class="content" v-if="selectedStory">

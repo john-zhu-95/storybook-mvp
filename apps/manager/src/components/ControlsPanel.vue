@@ -41,7 +41,11 @@ function handleCheckbox(name: string, event: Event) {
       :key="name"
       class="control-field"
     >
-      <label :for="`control-${name}`">{{ name }}</label>
+    <label :for="`control-${name}`">{{ name }}</label>
+
+<p v-if="config.description" class="control-description">
+  {{ config.description }}
+</p>
 
       <input
         v-if="config.control === 'text' || config.control === 'number' || config.control === 'color'"
