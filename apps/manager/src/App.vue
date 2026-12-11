@@ -247,6 +247,32 @@ watch(
     v-html="renderedDocs"
   />
 </section>
+<section
+  v-if="Object.keys(selectedStory.argTypes).length"
+  class="docs-card"
+>
+  <div class="docs-header">Props</div>
+
+  <div class="props-table">
+    <div class="props-row props-header">
+      <span>Name</span>
+      <span>Control</span>
+      <span>Default</span>
+      <span>Description</span>
+    </div>
+
+    <div
+      v-for="(config, name) in selectedStory.argTypes"
+      :key="name"
+      class="props-row"
+    >
+      <code>{{ name }}</code>
+      <span>{{ config.control }}</span>
+      <span>{{ String(selectedStory.args[name] ?? '-') }}</span>
+      <span>{{ config.description || '-' }}</span>
+    </div>
+  </div>
+</section>
       </main>
 
       <main class="content" v-else>
