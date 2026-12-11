@@ -21,11 +21,10 @@ stages:
       - step: build@docker
         name: build_storybook_image
         displayName: 构建 Storybook Platform 镜像
-
-        repository: johnzhufortech/storybook-platform
+        repository: docker.io
         username: ${DOCKER_USERNAME}
         password: ${DOCKER_PASSWORD}
-        tag: v${GITEE_PIPELINE_BUILD_NUMBER}
+        tag: johnzhufortech/storybook-platform:v${GITEE_PIPELINE_BUILD_NUMBER}
         dockerfile: ./Dockerfile
         isCache: false
 
