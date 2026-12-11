@@ -393,3 +393,25 @@ h2 {
   color: #ffffff;
   background: #315f9b;
 }
+
+.controls-column {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.reset-args-button {
+  justify-self: end;
+  padding: 5px 9px;
+  border: 1px solid #304055;
+  border-radius: 5px;
+  color: #9baabd;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.reset-args-button:hover {
+  color: #ffffff;
+  border-color: #6f8fb8;
+}

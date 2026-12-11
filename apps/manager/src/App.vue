@@ -165,6 +165,21 @@ const renderedDocs = computed(() => {
   })
 })
 
+function resetStoryArgs() {
+  if (!selectedStory.value) {
+    return
+  }
+
+  localStorage.removeItem(
+    getArgsStorageKey(selectedStory.value.id),
+  )
+
+  storyArgs.value = { ...selectedStory.value.args }
+}
+
+function getArgsStorageKey(storyId: string) {
+  return `storybook-platform:args:${storyId}`
+}
 const storyArgs = ref<Record<string, unknown>>({})
 
 function sendArgsToPreview() {
@@ -195,7 +210,16 @@ watch(
   selectedStory,
   (story) => {
     eventLogs.value = []
-    storyArgs.value = story ? { ...story.args } : {}
+    const savedArgs = story
+  ? localStorage.getItem(getArgsStorageKey(story.id))
+  : null
+
+storyArgs.value = story
+  ? {
+      ...story.args,
+      ...(savedArgs ? JSON.parse(savedArgs) : {}),
+    }
+  : {}
     nextTick(sendArgsToPreview)
   },
   { immediate: true },
@@ -203,12 +227,18 @@ watch(
 
 watch(
   storyArgs,
-  () => {
+  (args) => {
     sendArgsToPreview()
+
+    if (selectedStory.value) {
+      localStorage.setItem(
+        getArgsStorageKey(selectedStory.value.id),
+        JSON.stringify(args),
+      )
+    }
   },
   { deep: true },
 )
-
 watch(selectedStoryId, (storyId) => {
   const url = new URL(window.location.href)
 
@@ -294,7 +324,20 @@ watch(selectedStoryId, (storyId) => {
             </div>
           </section>
 
-          <ControlsPanel v-model="storyArgs" :arg-types="selectedStory.argTypes" />
+          <aside class="controls-column">
+  <button
+    type="button"
+    class="reset-args-button"
+    @click="resetStoryArgs"
+  >
+    Reset saved values
+  </button>
+
+  <ControlsPanel
+    v-model="storyArgs"
+    :arg-types="selectedStory.argTypes"
+  />
+</aside>
         </section>
         <section class="events-panel">
           <div class="events-header">
