@@ -1,15 +1,13 @@
 import {
-  buttonStories,
-  inputStories,
-} from '@storybook-platform/demo-components'
-import {
   compileStories,
   type StoryModule,
 } from '@storybook-platform/compiler'
 
-const modules: Record<string, StoryModule> = {
-  './Button.stories.ts': buttonStories as StoryModule,
-  './Input.stories.ts': inputStories as StoryModule,
-}
+const modules = import.meta.glob<StoryModule>(
+  '../../../../packages/demo-components/src/stories/*.stories.ts',
+  {
+    eager: true,
+  },
+)
 
 export const stories = compileStories(modules)
