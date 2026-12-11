@@ -1,7 +1,7 @@
 version: "1.0"
 
-name: storybook-platform-ci
-displayName: Storybook Platform CI
+name: storybook-platform-docker-ci
+displayName: Storybook Platform Docker CI
 
 triggers:
   trigger: auto
@@ -11,37 +11,23 @@ triggers:
         - master
 
 stages:
-  - name: build
-    displayName: 构建 Storybook Platform
+  - name: docker-build
+    displayName: Docker 构建
     strategy: naturally
     trigger: auto
     executor: []
 
     steps:
-      - step: build@nodejs
-        name: build_storybook_platform
-        displayName: 安装依赖、测试和构建
+      - step: build@docker
+        name: build_storybook_image
+        displayName: 构建 Storybook Platform 镜像
 
-        # 当前项目需要 Node 20.19+ 或 Node 22.13+
-        nodeVersion: 22.23.2
-
-        commands:
-          - npm config set registry https://registry.npmmirror.com
-          - npm install -g pnpm@10.23.0
-          - pnpm install --frozen-lockfile
-          - pnpm test
-          - pnpm type-check
-          - pnpm build
-
-        artifacts:
-          - name: BUILD_ARTIFACT
-            path:
-              - ./apps/manager/dist
-            type: .tar.gz
-
-        caches:
-          - ~/.npm
-          - ~/.pnpm-store
+        repository: johnzhufortech/storybook-platform
+        username: ${DOCKER_USERNAME}
+        password: ${DOCKER_PASSWORD}
+        tag: v${GITEE_PIPELINE_BUILD_NUMBER}
+        dockerfile: ./Dockerfile
+        isCache: false
 
         notify: []
 
@@ -50,8 +36,3 @@ stages:
           resource:
             cpu: "2"
             memory: "4"
-
-notify: []
-
-strategy:
-  blocking: true
