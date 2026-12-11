@@ -14,6 +14,7 @@ import { stories } from './stories/registry'
 import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platform/core'
 
 const previewReady = ref(false)
+const previewScale = ref(1)
 
 interface EventLog {
   id: number
@@ -208,9 +209,20 @@ watch(
         <section class="preview-layout">
           <section class="preview-card">
             <div class="preview-title">Preview</div>
+            <div class="preview-toolbar">
+  <button
+    v-for="scale in [0.75, 1, 1.25, 1.5]"
+    :key="scale"
+    type="button"
+    :class="{ active: previewScale === scale }"
+    @click="previewScale = scale"
+  >
+    {{ Math.round(scale * 100) }}%
+  </button>
+</div>
 
             <div class="preview-area">
-              <iframe ref="previewFrame" class="preview-frame" :src="previewSrc" title="Component preview"
+              <iframe ref="previewFrame" class="preview-frame" :style="{ transform: `scale(${previewScale})` }" :src="previewSrc" title="Component preview"
                 @load="sendArgsToPreview" />
             </div>
           </section>

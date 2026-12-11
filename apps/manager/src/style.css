@@ -317,3 +317,25 @@ h2 {
   font-weight: 700;
   text-transform: uppercase;
 }
+
+
+.preview-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 12px;
+}
+
+.preview-toolbar button.active {
+  color: #ffffff;
+  background: #315f9b;
+}
+
+.preview-area {
+  overflow: auto;
+}
+
+.preview-frame {
+  transform-origin: center;
+  transition: transform 160ms ease;
+}
