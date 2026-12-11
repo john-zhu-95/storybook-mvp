@@ -101,7 +101,12 @@ const previewOrigin = import.meta.env.DEV
   ? new URL(previewSrc).origin
   : window.location.origin
 const previewFrame = ref<HTMLIFrameElement | null>(null)
-const selectedStoryId = ref(stories[0]?.id ?? '')
+  const storyFromUrl = new URLSearchParams(window.location.search).get('story')
+const initialStory = stories.find((story) => story.id === storyFromUrl)
+
+const selectedStoryId = ref(
+  initialStory?.id ?? stories[0]?.id ?? '',
+)
 
 const selectedStory = computed(() => {
   return stories.find((story) => story.id === selectedStoryId.value)
@@ -162,6 +167,16 @@ watch(
   },
   { deep: true },
 )
+
+watch(selectedStoryId, (storyId) => {
+  const url = new URL(window.location.href)
+
+  if (storyId) {
+    url.searchParams.set('story', storyId)
+  }
+
+  window.history.replaceState(null, '', url)
+})
 
 
 </script>
