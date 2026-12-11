@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
-import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platform/core'
+import type {
+  UpdateArgsMessage,
+  UpdatePreviewStyleMessage,
+  ComponentEventMessage,
+} from '@storybook-platform/core'
 import { storyManifest } from '@storybook-platform/demo-components'
 
 const storyId = ref('components/button--default')
@@ -9,6 +13,15 @@ const args = reactive<Record<string, unknown>>({
   ...storyManifest['components/button--default'].args,
 })
 
+function isUpdatePreviewStyleMessage(
+  value: unknown,
+): value is UpdatePreviewStyleMessage {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { type?: unknown }).type === 'UPDATE_PREVIEW_STYLE'
+  )
+}
 
 
 const currentStory = computed(() => {
@@ -49,6 +62,16 @@ function sendComponentEvent(eventName: string) {
   window.parent.postMessage(message, parentOrigin)
 }
 function handleMessage(event: MessageEvent<unknown>) {
+
+  if (isUpdatePreviewStyleMessage(event.data)) {
+  document.body.style.background = event.data.background
+  const previewRoot = document.querySelector<HTMLElement>('.preview-runtime')
+
+if (previewRoot) {
+  previewRoot.style.background = event.data.background
+}
+  return
+}
   if (!isUpdateArgsMessage(event.data)) {
     return
   }

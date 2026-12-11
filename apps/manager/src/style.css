@@ -370,3 +370,26 @@ h2 {
   color: #ffffff;
   border-color: #6f8fb8;
 }
+
+.background-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #263243;
+  background: #111923;
+}
+
+.background-toolbar button {
+  padding: 4px 8px;
+  border: 1px solid #304055;
+  border-radius: 5px;
+  color: #9baabd;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.background-toolbar button.active {
+  color: #ffffff;
+  background: #315f9b;
+}

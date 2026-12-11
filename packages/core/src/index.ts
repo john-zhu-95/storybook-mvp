@@ -4,6 +4,7 @@ export type {
     PreviewToManagerMessage,
     ComponentEventMessage,
     PreviewReadyMessage,
+    UpdatePreviewStyleMessage,
   } from './messages'
 
 export type { ArgType, ControlType } from './stories'

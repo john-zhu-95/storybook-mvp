@@ -16,6 +16,31 @@ import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platfo
 const previewReady = ref(false)
 const previewScale = ref(1)
 
+const previewBackgroundOptions = [
+  { label: 'Light', value: '#f4f8fb' },
+  { label: 'Dark', value: '#1a1f2b' },
+  { label: 'Gray', value: '#d9dee7' },
+]
+const previewBackground = ref('#f4f8fb')
+
+function sendPreviewBackground(background: string) {
+  const target = previewFrame.value?.contentWindow
+
+  if (!target) {
+    return
+  }
+
+  previewBackground.value = background
+
+  target.postMessage(
+    {
+      type: 'UPDATE_PREVIEW_STYLE',
+      background,
+    },
+    previewOrigin,
+  )
+}
+
 const sourceCopied = ref(false)
 
 async function copySource() {
@@ -105,6 +130,7 @@ function handlePreviewMessage(event: MessageEvent<unknown>) {
   }
 
   previewReady.value = true
+  sendPreviewBackground(previewBackground.value)
   sendArgsToPreview()
 }
 
@@ -248,6 +274,17 @@ watch(selectedStoryId, (storyId) => {
     @click="previewScale = scale"
   >
     {{ Math.round(scale * 100) }}%
+  </button>
+</div>
+            <div class="background-toolbar">
+  <button
+    v-for="option in previewBackgroundOptions"
+    :key="option.value"
+    type="button"
+    :class="{ active: previewBackground === option.value }"
+    @click="sendPreviewBackground(option.value)"
+  >
+    {{ option.label }}
   </button>
 </div>
 

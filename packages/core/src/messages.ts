@@ -4,7 +4,9 @@ export interface UpdateArgsMessage {
     args: Record<string, unknown>
   }
   
-  export type ManagerToPreviewMessage = UpdateArgsMessage
+  export type ManagerToPreviewMessage =
+  | UpdateArgsMessage
+  | UpdatePreviewStyleMessage
 
   export interface PreviewReadyMessage {
     type: 'PREVIEW_READY'
@@ -14,6 +16,11 @@ export interface UpdateArgsMessage {
     type: 'COMPONENT_EVENT'
     storyId: string
     eventName: string
+  }
+
+  export interface UpdatePreviewStyleMessage {
+    type: 'UPDATE_PREVIEW_STYLE'
+    background: string
   }
   
   export type PreviewToManagerMessage =
