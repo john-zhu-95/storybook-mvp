@@ -1,4 +1,4 @@
-FROM node:22.23.2-bookworm AS builder
+FROM docker.m.daocloud.io/library/node:22.23.2-bookworm AS builder
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ RUN pnpm test
 RUN pnpm type-check
 RUN pnpm build
 
-FROM nginx:1.27-alpine
+FROM docker.m.daocloud.io/library/nginx:1.27-alpine
 
 COPY --from=builder /app/apps/manager/dist /usr/share/nginx/html
 
