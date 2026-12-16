@@ -319,6 +319,9 @@ watch(selectedStoryId, (storyId) => {
 </div>
 
             <div class="preview-area">
+              <div v-if="!previewReady" class="preview-loading">
+  Loading preview...
+</div>
               <iframe ref="previewFrame" class="preview-frame" :style="{ transform: `scale(${previewScale})` }" :src="previewSrc" title="Component preview"
                 @load="sendArgsToPreview" />
             </div>

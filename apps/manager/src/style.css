@@ -415,3 +415,8 @@ h2 {
   color: #ffffff;
   border-color: #6f8fb8;
 }
+
+.preview-loading {
+  color: #718198;
+  font-size: 13px;
+}
