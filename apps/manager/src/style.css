@@ -420,3 +420,27 @@ h2 {
   color: #718198;
   font-size: 13px;
 }
+
+.addons-panel {
+  margin-top: 24px;
+}
+
+
+
+.addon-item {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  color: #9baabd;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+}
+
+.addon-item:hover,
+.addon-item.active {
+  color: #ffffff;
+  background: #1a2635;
+}

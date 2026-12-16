@@ -12,16 +12,29 @@ import {
 import ControlsPanel from './components/ControlsPanel.vue'
 import { stories } from './stories/registry'
 import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platform/core'
+import { getAddons } from '@storybook-platform/core'
 
 const previewReady = ref(false)
 const previewScale = ref(1)
-
+const addons = getAddons()
+const activeAddonId = ref('controls')
 const previewBackgroundOptions = [
   { label: 'Light', value: '#f4f8fb' },
   { label: 'Dark', value: '#1a1f2b' },
   { label: 'Gray', value: '#d9dee7' },
 ]
 const previewBackground = ref('#f4f8fb')
+
+function selectAddon(addonId: string) {
+  activeAddonId.value = addonId
+  const addon = addons.find((item) => item.id === addonId)
+
+if (addon?.targetId) {
+  document
+    .getElementById(addon.targetId)
+    ?.scrollIntoView({ behavior: 'smooth' })
+}
+}
 
 function sendPreviewBackground(background: string) {
   const target = previewFrame.value?.contentWindow
@@ -295,6 +308,20 @@ watch(selectedStoryId, (storyId) => {
     {{ story.name }}
   </button>
 </div>
+<section class="addons-panel">
+  <p class="section-title">ADDONS</p>
+
+  <button
+  v-for="addon in addons"
+  :key="addon.id"
+  type="button"
+  class="addon-item"
+  :class="{ active: activeAddonId === addon.id }"
+  @click="selectAddon(addon.id)"
+>
+  {{ addon.title }}
+</button>
+</section>
       </aside>
 
       <main class="content" v-if="selectedStory">
@@ -336,7 +363,7 @@ watch(selectedStoryId, (storyId) => {
             </div>
           </section>
 
-          <aside class="controls-column">
+          <aside class="controls-column" id="controls-panel">
   <button
     type="button"
     class="reset-args-button"
@@ -351,7 +378,7 @@ watch(selectedStoryId, (storyId) => {
   />
 </aside>
         </section>
-        <section class="events-panel">
+        <section id="events-panel" class="events-panel">
           <div class="events-header">
             <span>Events</span>
             <button v-if="eventLogs.length" class="clear-events" @click="eventLogs = []">
@@ -369,6 +396,7 @@ watch(selectedStoryId, (storyId) => {
           </div>
         </section>
         <section
+         id="docs-panel"
   v-if="renderedDocs"
   class="docs-card"
 >
