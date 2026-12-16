@@ -29,6 +29,7 @@ export interface CompiledStory {
 export interface StoryVariant {
     name?: string
     args?: Record<string, unknown>
+    parameters?: Record<string, unknown>
   }
 
 export type StoryModules = Record<string, StoryModule>

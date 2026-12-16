@@ -38,7 +38,10 @@ import type {
             argTypes: meta.argTypes ?? {},
             docs: meta.docs ?? '',
             source: meta.source ?? '',
-            parameters: meta.parameters ?? {},
+            parameters: {
+              ...meta.parameters,
+              ...variant.parameters,
+            },
           }
         })
     })

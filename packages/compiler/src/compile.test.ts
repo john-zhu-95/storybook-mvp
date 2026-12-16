@@ -78,6 +78,31 @@ describe('compileStories', () => {
     })
   })
 
+  it('merges variant parameters over story metadata', () => {
+    const [story] = compileStories({
+      './Button.stories.ts': {
+        default: {
+          title: 'Components/Button',
+          component: Button,
+          parameters: {
+            background: '#111111',
+            layout: 'centered',
+          },
+        },
+        Default: {
+          parameters: {
+            background: '#f4f8fb',
+          },
+        },
+      },
+    })
+
+    expect(story.parameters).toEqual({
+      background: '#f4f8fb',
+      layout: 'centered',
+    })
+  })
+
   it('uses safe defaults for minimal stories', () => {
     const stories = compileStories(modules)
     const story = stories.find((item) => item.name === 'Minimal')
