@@ -8,3 +8,6 @@ export type {
   } from './messages'
 
 export type { ArgType, ControlType } from './stories'
+
+export type { Addon } from './addons'
+export { registerAddon, getAddons } from './addon-registry'
