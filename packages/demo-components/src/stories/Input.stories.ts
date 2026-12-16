@@ -28,6 +28,9 @@ export const Default = {
     placeholder: '请输入内容',
     disabled: false,
   },
+  parameters: {
+    background: '#ffffff',
+  },
 }
 
 export const Disabled = {

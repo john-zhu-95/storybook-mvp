@@ -29,6 +29,9 @@ export const Default = {
     primary: false,
     size: 'medium',
   },
+  parameters: {
+    background: '#f4f8fb',
+  },
 }
 
 export const Primary = {

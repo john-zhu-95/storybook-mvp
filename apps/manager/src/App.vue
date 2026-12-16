@@ -220,6 +220,15 @@ storyArgs.value = story
       ...(savedArgs ? JSON.parse(savedArgs) : {}),
     }
   : {}
+    const background = story?.parameters?.background
+
+    if (typeof background === 'string') {
+      previewBackground.value = background
+
+      if (previewReady.value) {
+        sendPreviewBackground(background)
+      }
+    }
     nextTick(sendArgsToPreview)
   },
   { immediate: true },
