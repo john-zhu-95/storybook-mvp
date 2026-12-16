@@ -363,7 +363,7 @@ watch(selectedStoryId, (storyId) => {
             </div>
           </section>
 
-          <aside class="controls-column" id="controls-panel">
+          <aside  v-show="activeAddonId === 'controls'" class="controls-column" id="controls-panel">
   <button
     type="button"
     class="reset-args-button"
@@ -378,7 +378,7 @@ watch(selectedStoryId, (storyId) => {
   />
 </aside>
         </section>
-        <section id="events-panel" class="events-panel">
+        <section v-show="activeAddonId === 'events'" id="events-panel" class="events-panel">
           <div class="events-header">
             <span>Events</span>
             <button v-if="eventLogs.length" class="clear-events" @click="eventLogs = []">
@@ -396,6 +396,7 @@ watch(selectedStoryId, (storyId) => {
           </div>
         </section>
         <section
+         v-show="activeAddonId === 'docs'"
          id="docs-panel"
   v-if="renderedDocs"
   class="docs-card"
