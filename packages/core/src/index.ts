@@ -10,4 +10,4 @@ export type {
 export type { ArgType, ControlType } from './stories'
 
 export type { Addon } from './addons'
-export { registerAddon, getAddons } from './addon-registry'
+export { registerAddon, getAddons, getAddon } from './addon-registry'

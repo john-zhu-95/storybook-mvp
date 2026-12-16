@@ -4,19 +4,22 @@ registerAddon({
   id: 'controls',
   title: 'Controls',
   targetId: 'controls-panel',
-  panel: 'controls'
+  panel: 'controls',  
+  enabled: true
 })
 
 registerAddon({
   id: 'docs',
   title: 'Documentation',
   targetId: 'docs-panel',
-  panel: 'docs'
+  panel: 'docs',
+  enabled: true
 })
 
 registerAddon({
   id: 'events',
   title: 'Events',
   targetId: 'events-panel',
-  panel: 'events'
+  panel: 'events',
+  enabled: true
 })

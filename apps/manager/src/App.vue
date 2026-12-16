@@ -12,7 +12,7 @@ import {
 import ControlsPanel from './components/ControlsPanel.vue'
 import { stories } from './stories/registry'
 import type { UpdateArgsMessage, ComponentEventMessage } from '@storybook-platform/core'
-import { getAddons } from '@storybook-platform/core'
+import { getAddons, getAddon } from '@storybook-platform/core'
 
 const previewReady = ref(false)
 const previewScale = ref(1)
@@ -27,7 +27,7 @@ const previewBackground = ref('#f4f8fb')
 
 function selectAddon(addonId: string) {
   activeAddonId.value = addonId
-  const addon = addons.find((item) => item.id === addonId)
+  const addon = getAddon(addonId)
 
 if (addon?.targetId) {
   document

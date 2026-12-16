@@ -3,4 +3,5 @@ export interface Addon {
     title: string
     targetId?: string
     panel?: string
+    enabled?: boolean
   }
