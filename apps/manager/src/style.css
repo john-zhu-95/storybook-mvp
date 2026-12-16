@@ -444,3 +444,26 @@ h2 {
   color: #ffffff;
   background: #1a2635;
 }
+
+.preview-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c2414b;
+  font-size: 13px;
+}
+
+.preview-error button {
+  padding: 5px 9px;
+  border: 1px solid #c2414b;
+  border-radius: 5px;
+  color: #c2414b;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.preview-error button:hover {
+  color: #ffffff;
+  background: #c2414b;
+}

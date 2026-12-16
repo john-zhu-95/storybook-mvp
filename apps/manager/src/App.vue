@@ -25,6 +25,33 @@ const previewBackgroundOptions = [
 ]
 const previewBackground = ref('#f4f8fb')
 
+const previewError = ref(false)
+let previewTimeout: number | undefined
+
+function handlePreviewLoad() {
+  window.clearTimeout(previewTimeout)
+
+  if (previewReady.value) {
+    previewError.value = false
+    return
+  }
+
+  previewTimeout = window.setTimeout(() => {
+    if (!previewReady.value) {
+      previewError.value = true
+    }
+  }, 5000)
+}
+
+const previewKey = ref(0)
+
+function retryPreview() {
+  window.clearTimeout(previewTimeout)
+  previewError.value = false
+  previewReady.value = false
+  previewKey.value += 1
+}
+
 function selectAddon(addonId: string) {
   activeAddonId.value = addonId
   const addon = getAddon(addonId)
@@ -143,6 +170,8 @@ function handlePreviewMessage(event: MessageEvent<unknown>) {
   }
 
   previewReady.value = true
+  previewError.value = false
+  window.clearTimeout(previewTimeout)
   sendPreviewBackground(previewBackground.value)
   sendArgsToPreview()
 }
@@ -217,6 +246,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  window.clearTimeout(previewTimeout)
   window.removeEventListener('message', handlePreviewMessage)
 })
 watch(
@@ -355,11 +385,18 @@ watch(selectedStoryId, (storyId) => {
 </div>
 
             <div class="preview-area">
-              <div v-if="!previewReady" class="preview-loading">
+              <div v-if="previewError" class="preview-error">
+  <span>Preview 连接失败，请检查 Preview 服务。</span>
+
+  <button type="button" @click="retryPreview">
+    Retry
+  </button>
+</div>
+              <div v-if="!previewReady && !previewError" class="preview-loading">
   Loading preview...
 </div>
-              <iframe ref="previewFrame" class="preview-frame" :style="{ transform: `scale(${previewScale})` }" :src="previewSrc" title="Component preview"
-                @load="sendArgsToPreview" />
+              <iframe :key="previewKey" ref="previewFrame" class="preview-frame" :style="{ transform: `scale(${previewScale})` }" :src="previewSrc" title="Component preview"
+                @load="handlePreviewLoad" />
             </div>
           </section>
 
