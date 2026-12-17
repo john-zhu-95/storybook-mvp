@@ -42,6 +42,18 @@ const previewBackground = ref('#f4f8fb')
 const previewError = ref(false)
 let previewTimeout: number | undefined
 
+function formatDefault(value: unknown) {
+  if (value == null) {
+    return '-'
+  }
+
+  if (typeof value === 'object') {
+    return JSON.stringify(value)
+  }
+
+  return String(value)
+}
+
 function handlePreviewLoad() {
   window.clearTimeout(previewTimeout)
 
@@ -500,7 +512,7 @@ watch(selectedStoryId, (storyId) => {
     >
       <code>{{ name }}</code>
       <span>{{ config.control }}</span>
-      <span>{{ String(selectedStory.args[name] ?? '-') }}</span>
+      <span>{{ formatDefault(selectedStory.args[name]) }}</span>
       <span>{{ config.description || '-' }}</span>
     </div>
   </div>
