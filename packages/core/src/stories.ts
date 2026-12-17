@@ -4,6 +4,7 @@ export type ControlType =
   | 'boolean'
   | 'select'
   | 'color'
+  | 'radio'
 
 export interface ArgType {
   control: ControlType

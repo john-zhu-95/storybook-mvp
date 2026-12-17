@@ -77,6 +77,22 @@ function handleCheckbox(name: string, event: Event) {
           {{ option }}
         </option>
       </select>
+      <div v-else-if="config.control === 'radio'" class="radio-group">
+  <label
+    v-for="option in config.options"
+    :key="option"
+    class="radio-option"
+  >
+    <input
+      type="radio"
+      :name="`control-${name}`"
+      :value="option"
+      :checked="modelValue[name] === option"
+      @change="updateValue(name, option)"
+    />
+    {{ option }}
+  </label>
+</div>
     </div>
   </aside>
 </template>
@@ -112,7 +128,7 @@ function handleCheckbox(name: string, event: Event) {
   font-size: 12px;
 }
 
-.control-field input:not([type='checkbox']),
+.control-field input:not([type='checkbox']):not([type='radio']),
 .control-field select {
   width: 100%;
   padding: 8px 9px;
@@ -126,5 +142,21 @@ function handleCheckbox(name: string, event: Event) {
 .control-field input[type='checkbox'] {
   width: 16px;
   height: 16px;
+}
+.control-field input[type='radio'] {
+  width: 16px;
+  height: 16px;
+}
+
+.radio-group {
+  display: grid;
+  gap: 6px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
 }
 </style>

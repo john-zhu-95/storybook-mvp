@@ -14,10 +14,11 @@ export default {
       description: '是否使用主要按钮样式',
     },
     size: {
-      control: 'select',
+      control: 'radio',
       options: ['small', 'medium', 'large'],
       description: '按钮尺寸',
     },
+    
   },
   docs
 }
