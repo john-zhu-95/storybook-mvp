@@ -20,6 +20,7 @@ export default {
   },
   parameters: {
     actions: ['input'],
+    layout: 'padded',
   },
   docs: docs,
 }

@@ -14,7 +14,7 @@ body {
 
 .preview-runtime {
   display: grid;
-  place-items: center;
+
   min-height: 100vh;
   background: #f4f8fb;
 }
@@ -27,6 +27,22 @@ body {
   color: #7d8b99;
   font-size: 11px;
   letter-spacing: 0.14em;
+}
+
+.layout-centered {
+  place-items: center;
+}
+
+.layout-padded {
+  align-content: start;
+  justify-content: start;
+  padding: 32px;
+}
+
+.layout-fullscreen {
+  align-content: start;
+  justify-content: start;
+  padding: 0;
 }
 
 

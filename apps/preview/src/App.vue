@@ -32,6 +32,16 @@ const currentComponent = computed(() => {
   return currentStory.value?.component
 })
 
+const layoutClass = computed(() => {
+  const layout = currentStory.value?.parameters?.layout
+
+  if (layout === 'centered' || layout === 'padded' || layout === 'fullscreen') {
+    return `layout-${layout}`
+  }
+
+  return 'layout-padded'
+})
+
 function isUpdateArgsMessage(
   value: unknown,
 ): value is UpdateArgsMessage {
@@ -135,7 +145,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main class="preview-runtime">
+  <main class="preview-runtime" :class="layoutClass">
     <p class="runtime-label">PREVIEW RUNTIME</p>
 
     <component

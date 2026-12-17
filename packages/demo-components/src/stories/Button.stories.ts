@@ -41,6 +41,7 @@ export default {
   },
   parameters: {
     actions: ['click'],
+    layout: 'centered',
   },
   docs
 }
@@ -80,5 +81,8 @@ export const Minimal = {
     scheduled: '2026-12-17',
     tags: ['stable'],
     meta: {owner: 'design' },
+  },
+  parameters: {
+    layout: 'fullscreen',
   },
 }
