@@ -29,6 +29,11 @@ export default {
       control: 'date',
       description: '计划日期',
     },
+    tags: {
+      control: 'check',
+      options: ['new', 'beta', 'stable'],
+      description: '按钮标签',
+    },
   },
   docs
 }
@@ -41,6 +46,7 @@ export const Default = {
     size: 'medium',
     width: 120,
     scheduled: '2026-12-17',
+    tags: ['stable'],
   },
   parameters: {
     background: '#f4f8fb',
@@ -55,6 +61,7 @@ export const Primary = {
     size: 'medium',
     width: 120,
     scheduled: '2026-12-17',
+    tags: ['stable']
   },
 }
 
@@ -62,5 +69,6 @@ export const Minimal = {
   args: {
     width: 120,
     scheduled: '2026-12-17',
+    tags: ['stable']
   },
 }

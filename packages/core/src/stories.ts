@@ -7,6 +7,7 @@ export type ControlType =
   | 'radio'
   | 'range'
   | 'date'
+  | 'check'
 
 export interface ArgType {
   control: ControlType

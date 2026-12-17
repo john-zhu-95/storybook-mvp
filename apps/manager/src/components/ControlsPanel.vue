@@ -30,6 +30,23 @@ function handleCheckbox(name: string, event: Event) {
   const target = event.target as HTMLInputElement
   updateValue(name, target.checked)
 }
+
+function isChecked(name: string, option: string) {
+  const value = props.modelValue[name]
+  return Array.isArray(value) && value.includes(option)
+}
+
+function toggleCheck(name: string, option: string, event: Event) {
+  const target = event.target as HTMLInputElement
+  const current = Array.isArray(props.modelValue[name])
+    ? [...props.modelValue[name]]
+    : []
+  const next = target.checked
+    ? [...current, option]
+    : current.filter((item) => item !== option)
+
+  updateValue(name, next)
+}
 </script>
 
 <template>
@@ -105,6 +122,20 @@ function handleCheckbox(name: string, event: Event) {
   />
   <span>{{ modelValue[name] }}</span>
 </div>
+<div v-else-if="config.control === 'check'" class="check-group">
+  <label
+    v-for="option in config.options"
+    :key="option"
+    class="check-option"
+  >
+    <input
+      type="checkbox"
+      :checked="isChecked(name, option)"
+      @change="toggleCheck(name, option, $event)"
+    />
+    {{ option }}
+  </label>
+</div>
     </div>
   </aside>
 </template>
@@ -172,6 +203,17 @@ function handleCheckbox(name: string, event: Event) {
   font-size: 12px;
 }
 
+.check-group {
+  display: grid;
+  gap: 6px;
+}
+
+.check-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
 .range-field {
   display: grid;
   grid-template-columns: 1fr auto;

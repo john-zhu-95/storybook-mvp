@@ -9,6 +9,7 @@ withDefaults(
     size?: 'small' | 'medium' | 'large'
     width?: number
     scheduled?: string
+    tags?: string[]
   }>(),
   {
     label: '按钮',
@@ -16,6 +17,7 @@ withDefaults(
     size: 'medium',
     width: 120,
     scheduled: '',
+    tags: () => [],
   },
 )
 </script>
@@ -30,6 +32,7 @@ withDefaults(
     {{ label }}
   </button>
   <span v-if="scheduled" class="button-date">{{ scheduled }}</span>
+  <span v-if="tags.length" class="button-tags">{{ tags.join(' / ') }}</span>
 </template>
 
 <style scoped>
@@ -63,6 +66,11 @@ withDefaults(
 }
 
 .button-date {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+.button-tags{
   display: block;
   font-size: 11px;
   font-weight: 500;
