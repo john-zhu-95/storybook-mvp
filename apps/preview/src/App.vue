@@ -50,8 +50,12 @@ function replaceArgs(nextArgs: Record<string, unknown>) {
 }
 function sendComponentEvent(eventName: string) {
   const parentOrigin = document.referrer
-    ? new URL(document.referrer).origin
-    : '*'
+  ? new URL(document.referrer).origin
+  : null
+
+if (!parentOrigin) {
+  return
+}
 
   const message: ComponentEventMessage = {
     type: 'COMPONENT_EVENT',
@@ -62,7 +66,13 @@ function sendComponentEvent(eventName: string) {
   window.parent.postMessage(message, parentOrigin)
 }
 function handleMessage(event: MessageEvent<unknown>) {
+  const parentOrigin = document.referrer
+  ? new URL(document.referrer).origin
+  : null
 
+if (parentOrigin && event.origin !== parentOrigin) {
+  return
+}
   if (isUpdatePreviewStyleMessage(event.data)) {
   document.body.style.background = event.data.background
   const previewRoot = document.querySelector<HTMLElement>('.preview-runtime')
@@ -94,8 +104,12 @@ onMounted(() => {
   window.addEventListener('message', handleMessage)
 
   const parentOrigin = document.referrer
-    ? new URL(document.referrer).origin
-    : '*'
+  ? new URL(document.referrer).origin
+  : null
+
+if (!parentOrigin) {
+  return
+}
 
   window.parent.postMessage(
     {

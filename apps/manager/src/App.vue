@@ -149,6 +149,9 @@ function isComponentEventMessage(
 }
 
 function handlePreviewMessage(event: MessageEvent<unknown>) {
+  if (event.origin !== previewOrigin) {
+  return
+}
   if (isComponentEventMessage(event.data)) {
     eventLogs.value.unshift({
       id: Date.now(),
