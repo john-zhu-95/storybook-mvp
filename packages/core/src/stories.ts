@@ -6,6 +6,7 @@ export type ControlType =
   | 'color'
   | 'radio'
   | 'range'
+  | 'date'
 
 export interface ArgType {
   control: ControlType

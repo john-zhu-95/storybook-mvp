@@ -8,12 +8,14 @@ withDefaults(
     primary?: boolean
     size?: 'small' | 'medium' | 'large'
     width?: number
+    scheduled?: string
   }>(),
   {
     label: '按钮',
     primary: false,
     size: 'medium',
     width: 120,
+    scheduled: '',
   },
 )
 </script>
@@ -27,6 +29,7 @@ withDefaults(
   >
     {{ label }}
   </button>
+  <span v-if="scheduled" class="button-date">{{ scheduled }}</span>
 </template>
 
 <style scoped>
@@ -57,5 +60,11 @@ withDefaults(
 .button.primary {
   color: #071713;
   background: #75e0c2;
+}
+
+.button-date {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
 }
 </style>

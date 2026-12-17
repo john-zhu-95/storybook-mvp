@@ -48,7 +48,7 @@ function handleCheckbox(name: string, event: Event) {
 </p>
 
       <input
-        v-if="config.control === 'text' || config.control === 'number' || config.control === 'color'"
+        v-if="config.control === 'text' || config.control === 'number' || config.control === 'color' || config.control === 'date'"
         :id="`control-${name}`"
         :type="config.control === 'number' ? 'number' : config.control"
         :value="modelValue[name]"

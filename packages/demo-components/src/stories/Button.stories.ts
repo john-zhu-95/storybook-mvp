@@ -25,6 +25,10 @@ export default {
       step: 8,
       description: '按钮宽度',
     },
+    scheduled: {
+      control: 'date',
+      description: '计划日期',
+    },
   },
   docs
 }
@@ -36,6 +40,7 @@ export const Default = {
     primary: false,
     size: 'medium',
     width: 120,
+    scheduled: '2026-12-17',
   },
   parameters: {
     background: '#f4f8fb',
@@ -49,11 +54,13 @@ export const Primary = {
     primary: true,
     size: 'medium',
     width: 120,
+    scheduled: '2026-12-17',
   },
 }
 
 export const Minimal = {
   args: {
     width: 120,
+    scheduled: '2026-12-17',
   },
 }
