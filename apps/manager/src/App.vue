@@ -89,6 +89,31 @@ if (addon?.targetId) {
 }
 }
 
+const previewThemeOptions = [
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+] as const
+
+const previewTheme = ref<'light' | 'dark'>('light')
+
+function sendPreviewTheme(theme: 'light' | 'dark') {
+  const target = previewFrame.value?.contentWindow
+
+  if (!target) {
+    return
+  }
+
+  previewTheme.value = theme
+
+  target.postMessage(
+    {
+      type: 'UPDATE_GLOBALS',
+      theme,
+    },
+    previewOrigin,
+  )
+}
+
 function sendPreviewBackground(background: string) {
   const target = previewFrame.value?.contentWindow
 
@@ -202,6 +227,7 @@ function handlePreviewMessage(event: MessageEvent<unknown>) {
   previewError.value = false
   window.clearTimeout(previewTimeout)
   sendPreviewBackground(previewBackground.value)
+  sendPreviewTheme(previewTheme.value)
   sendArgsToPreview()
 }
 
@@ -299,6 +325,7 @@ storyArgs.value = story
 
       if (previewReady.value) {
         sendPreviewBackground(background)
+        sendPreviewTheme(previewTheme.value)
       }
     }
     nextTick(sendArgsToPreview)
@@ -408,6 +435,16 @@ watch(selectedStoryId, (storyId) => {
     type="button"
     :class="{ active: previewViewport === option.id }"
     @click="previewViewport = option.id"
+  >
+    {{ option.label }}
+  </button>
+
+  <button
+    v-for="option in previewThemeOptions"
+    :key="option.id"
+    type="button"
+    :class="{ active: previewTheme === option.id }"
+    @click="sendPreviewTheme(option.id)"
   >
     {{ option.label }}
   </button>

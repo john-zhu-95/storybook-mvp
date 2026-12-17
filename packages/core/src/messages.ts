@@ -7,6 +7,7 @@ export interface UpdateArgsMessage {
   export type ManagerToPreviewMessage =
   | UpdateArgsMessage
   | UpdatePreviewStyleMessage
+  | UpdateGlobalsMessage
 
   export interface PreviewReadyMessage {
     type: 'PREVIEW_READY'
@@ -21,6 +22,11 @@ export interface UpdateArgsMessage {
   export interface UpdatePreviewStyleMessage {
     type: 'UPDATE_PREVIEW_STYLE'
     background: string
+  }
+
+  export interface UpdateGlobalsMessage {
+    type: 'UPDATE_GLOBALS'
+    theme: 'light' | 'dark'
   }
   
   export type PreviewToManagerMessage =

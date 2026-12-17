@@ -45,5 +45,8 @@ body {
   padding: 0;
 }
 
+.preview-runtime[data-theme='dark'] .runtime-label {
+  color: #d5deea;
+}
 
 

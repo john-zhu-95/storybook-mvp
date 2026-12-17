@@ -5,6 +5,7 @@ export type {
     ComponentEventMessage,
     PreviewReadyMessage,
     UpdatePreviewStyleMessage,
+    UpdateGlobalsMessage,
   } from './messages'
 
 export type { ArgType, ControlType } from './stories'

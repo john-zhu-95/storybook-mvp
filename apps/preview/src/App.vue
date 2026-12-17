@@ -9,10 +9,13 @@ import { storyManifest } from '@storybook-platform/demo-components'
 import StoryDecorator from './components/StoryDecorator.vue'
 
 const storyId = ref('components/button--default')
+const theme = ref<'light' | 'dark'>('light')
+
 
 const args = reactive<Record<string, unknown>>({
   ...storyManifest['components/button--default'].args,
 })
+
 
 function isUpdatePreviewStyleMessage(
   value: unknown,
@@ -94,6 +97,16 @@ function handleMessage(event: MessageEvent<unknown>) {
 if (parentOrigin && event.origin !== parentOrigin) {
   return
 }
+
+if (
+  typeof event.data === 'object' &&
+  event.data !== null &&
+  (event.data as { type?: unknown }).type === 'UPDATE_GLOBALS'
+) {
+  const nextTheme = (event.data as { theme?: unknown }).theme
+  theme.value = nextTheme === 'dark' ? 'dark' : 'light'
+  return
+}
   if (isUpdatePreviewStyleMessage(event.data)) {
   document.body.style.background = event.data.background
   const previewRoot = document.querySelector<HTMLElement>('.preview-runtime')
@@ -146,8 +159,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main class="preview-runtime" :class="layoutClass">
-    <p class="runtime-label">PREVIEW RUNTIME</p>
+  <main class="preview-runtime" :class="layoutClass" :data-theme="theme">
+    <p class="runtime-label">PREVIEW RUNTIME ({{ theme }})</p>
 
     <StoryDecorator v-if="currentComponent" :decorators="currentStory?.decorators ?? []">
   <component
