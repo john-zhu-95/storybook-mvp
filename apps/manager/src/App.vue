@@ -16,6 +16,21 @@ import { getAddons, getAddon } from '@storybook-platform/core'
 
 const previewReady = ref(false)
 const previewScale = ref(1)
+const previewViewportOptions = [
+  { id: 'desktop', label: 'Desktop', width: '100%' },
+  { id: 'tablet', label: 'Tablet', width: '768px' },
+  { id: 'mobile', label: 'Mobile', width: '375px' },
+]
+const previewViewport = ref('desktop')
+const previewFrameStyle = computed(() => {
+  const option = previewViewportOptions.find((item) => item.id === previewViewport.value)
+
+  return {
+    width: option?.width ?? '100%',
+    height: previewViewport.value === 'desktop' ? '330px' : '640px',
+    transform: `scale(${previewScale.value})`,
+  }
+})
 const addons = getAddons()
 const activeAddonId = ref('controls')
 const previewBackgroundOptions = [
@@ -375,6 +390,17 @@ watch(selectedStoryId, (storyId) => {
     {{ Math.round(scale * 100) }}%
   </button>
 </div>
+            <div class="viewport-toolbar">
+  <button
+    v-for="option in previewViewportOptions"
+    :key="option.id"
+    type="button"
+    :class="{ active: previewViewport === option.id }"
+    @click="previewViewport = option.id"
+  >
+    {{ option.label }}
+  </button>
+</div>
             <div class="background-toolbar">
   <button
     v-for="option in previewBackgroundOptions"
@@ -398,7 +424,7 @@ watch(selectedStoryId, (storyId) => {
               <div v-if="!previewReady && !previewError" class="preview-loading">
   Loading preview...
 </div>
-              <iframe :key="previewKey" ref="previewFrame" class="preview-frame" :style="{ transform: `scale(${previewScale})` }" :src="previewSrc" title="Component preview"
+              <iframe :key="previewKey" ref="previewFrame" class="preview-frame" :style="previewFrameStyle" :src="previewSrc" title="Component preview"
                 @load="handlePreviewLoad" />
             </div>
           </section>
