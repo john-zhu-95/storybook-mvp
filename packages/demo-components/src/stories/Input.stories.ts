@@ -18,6 +18,9 @@ export default {
       description: '是否禁用输入框',
     },
   },
+  parameters: {
+    actions: ['input'],
+  },
   docs: docs,
 }
 

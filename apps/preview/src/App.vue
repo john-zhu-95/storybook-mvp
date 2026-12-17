@@ -48,6 +48,16 @@ function replaceArgs(nextArgs: Record<string, unknown>) {
 
   Object.assign(args, nextArgs)
 }
+
+function handleComponentEvent(eventName: string) {
+  const actions = currentStory.value?.parameters?.actions
+
+  if (!Array.isArray(actions) || !actions.includes(eventName)) {
+    return
+  }
+
+  sendComponentEvent(eventName)
+}
 function sendComponentEvent(eventName: string) {
   const parentOrigin = document.referrer
   ? new URL(document.referrer).origin
@@ -132,8 +142,8 @@ onUnmounted(() => {
       v-if="currentComponent"
       :is="currentComponent"
       v-bind="args"
-      @click="sendComponentEvent('click')"
-      @input="sendComponentEvent('input')"
+      @click="handleComponentEvent('click')"
+@input="handleComponentEvent('input')"
     />
 
     <p v-else class="error-message">

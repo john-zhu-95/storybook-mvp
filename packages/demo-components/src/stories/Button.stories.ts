@@ -39,6 +39,9 @@ export default {
       description: '附加信息',
     },
   },
+  parameters: {
+    actions: ['click'],
+  },
   docs
 }
 
