@@ -159,6 +159,30 @@ const eventLogs = ref<EventLog[]>([])
 const searchQuery = ref('')
 const selectedTag = ref('')
 
+const docsGroup = ref('')
+
+const docsStories = computed(() => {
+  return stories.filter((story) => {
+    const groupName = story.title.split('/').at(-1) ?? story.title
+    return groupName === docsGroup.value
+  })
+})
+
+const docsHtml = computed(() => {
+  const docs = docsStories.value[0]?.docs ?? ''
+
+  if (!docs) {
+    return ''
+  }
+
+  return marked.parse(docs, { async: false })
+})
+
+function openStory(storyId: string) {
+  docsGroup.value = ''
+  selectedStoryId.value = storyId
+}
+
 const storyTags = computed(() => {
   return [...new Set(stories.flatMap((story) => story.tags ?? []))]
 })
@@ -406,14 +430,20 @@ watch(selectedStoryId, (storyId) => {
   :key="group.name"
   class="story-group"
 >
-  <p class="group-title">{{ group.name }}</p>
+<button
+  type="button"
+  class="group-title"
+  @click="docsGroup = group.name"
+>
+  {{ group.name }}
+</button>
 
   <button
     v-for="story in group.stories"
     :key="story.id"
     class="story-item"
     :class="{ active: selectedStoryId === story.id }"
-    @click="selectedStoryId = story.id"
+    @click="openStory(story.id)"
   >
     {{ story.name }}
   </button>
@@ -433,8 +463,25 @@ watch(selectedStoryId, (storyId) => {
 </button>
 </section>
       </aside>
+      <main class="content" v-if="docsGroup && docsStories.length">
+  <p class="breadcrumb">Components/{{ docsGroup }}</p>
+  <h2>{{ docsGroup }}</h2>
 
-      <main class="content" v-if="selectedStory">
+  <article v-if="docsHtml" class="docs-content" v-html="docsHtml" />
+
+  <div class="docs-story-list">
+    <button
+      v-for="story in docsStories"
+      :key="story.id"
+      type="button"
+      @click="openStory(story.id)"
+    >
+      {{ story.name }}
+    </button>
+  </div>
+</main>
+
+<main class="content" v-else-if="selectedStory">
         <p class="breadcrumb">{{ selectedStory.title }}</p>
         <h2>{{ selectedStory.name }}</h2>
 
