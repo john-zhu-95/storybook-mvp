@@ -19,7 +19,7 @@ function updateValue(name: string, value: unknown) {
 
 function handleInput(name: string, config: ArgType, event: Event) {
   const target = event.target as HTMLInputElement
-  const value = config.control === 'number'
+  const value = config.control === 'number' || config.control === 'range'
     ? Number(target.value)
     : target.value
 
@@ -93,6 +93,18 @@ function handleCheckbox(name: string, event: Event) {
     {{ option }}
   </label>
 </div>
+<div v-else-if="config.control === 'range'" class="range-field">
+  <input
+    :id="`control-${name}`"
+    type="range"
+    :min="config.min"
+    :max="config.max"
+    :step="config.step"
+    :value="modelValue[name]"
+    @input="handleInput(name, config, $event)"
+  />
+  <span>{{ modelValue[name] }}</span>
+</div>
     </div>
   </aside>
 </template>
@@ -128,7 +140,7 @@ function handleCheckbox(name: string, event: Event) {
   font-size: 12px;
 }
 
-.control-field input:not([type='checkbox']):not([type='radio']),
+.control-field input:not([type='checkbox']):not([type='radio']):not([type='range']),
 .control-field select {
   width: 100%;
   padding: 8px 9px;
@@ -157,6 +169,22 @@ function handleCheckbox(name: string, event: Event) {
   display: flex;
   align-items: center;
   gap: 8px;
+  font-size: 12px;
+}
+
+.range-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.range-field input {
+  width: 100%;
+}
+
+.range-field span {
+  color: #c5d4e8;
   font-size: 12px;
 }
 </style>

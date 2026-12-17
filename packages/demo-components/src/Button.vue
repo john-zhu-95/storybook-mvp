@@ -7,11 +7,13 @@ withDefaults(
     label?: string
     primary?: boolean
     size?: 'small' | 'medium' | 'large'
+    width?: number
   }>(),
   {
     label: '按钮',
     primary: false,
     size: 'medium',
+    width: 120,
   },
 )
 </script>
@@ -20,6 +22,7 @@ withDefaults(
   <button
     class="button"
     :class="[`button-${size}`, { primary }]"
+    :style="{ width: `${width}px` }"
     @click="emit('click', $event)"
   >
     {{ label }}

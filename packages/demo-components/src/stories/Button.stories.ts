@@ -18,7 +18,13 @@ export default {
       options: ['small', 'medium', 'large'],
       description: '按钮尺寸',
     },
-    
+    width: {
+      control: 'range',
+      min: 80,
+      max: 240,
+      step: 8,
+      description: '按钮宽度',
+    },
   },
   docs
 }
@@ -29,6 +35,7 @@ export const Default = {
     label: '默认按钮',
     primary: false,
     size: 'medium',
+    width: 120,
   },
   parameters: {
     background: '#f4f8fb',
@@ -41,7 +48,12 @@ export const Primary = {
     label: '主要按钮',
     primary: true,
     size: 'medium',
+    width: 120,
   },
 }
 
-export const Minimal = {}
+export const Minimal = {
+  args: {
+    width: 120,
+  },
+}
