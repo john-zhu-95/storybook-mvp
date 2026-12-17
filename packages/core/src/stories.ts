@@ -8,6 +8,7 @@ export type ControlType =
   | 'range'
   | 'date'
   | 'check'
+  | 'object'
 
 export interface ArgType {
   control: ControlType

@@ -6,7 +6,6 @@ import {
   onMounted,
   onUnmounted,
   ref,
-  toRaw,
   watch,
 } from 'vue'
 import ControlsPanel from './components/ControlsPanel.vue'
@@ -255,7 +254,7 @@ function sendArgsToPreview() {
   const message: UpdateArgsMessage = {
     type: 'UPDATE_ARGS',
     storyId: selectedStory.value.id,
-    args: structuredClone(toRaw(storyArgs.value)),
+    args: JSON.parse(JSON.stringify(storyArgs.value)),
   }
   target.postMessage(message, previewOrigin)
 }

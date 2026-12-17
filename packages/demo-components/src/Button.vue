@@ -10,6 +10,9 @@ withDefaults(
     width?: number
     scheduled?: string
     tags?: string[]
+    meta?:{
+      owner?: string
+    }
   }>(),
   {
     label: '按钮',
@@ -18,6 +21,7 @@ withDefaults(
     width: 120,
     scheduled: '',
     tags: () => [],
+    meta: () => ({owner: 'design' }),
   },
 )
 </script>
@@ -33,6 +37,7 @@ withDefaults(
   </button>
   <span v-if="scheduled" class="button-date">{{ scheduled }}</span>
   <span v-if="tags.length" class="button-tags">{{ tags.join(' / ') }}</span>
+  <span v-if="meta?.owner" class="button-meta">{{ meta.owner }}</span>
 </template>
 
 <style scoped>
@@ -71,6 +76,11 @@ withDefaults(
   font-weight: 500;
 }
 .button-tags{
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+.button-meta{
   display: block;
   font-size: 11px;
   font-weight: 500;

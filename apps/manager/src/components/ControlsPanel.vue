@@ -47,6 +47,20 @@ function toggleCheck(name: string, option: string, event: Event) {
 
   updateValue(name, next)
 }
+
+function formatObject(value: unknown) {
+  return JSON.stringify(value ?? {}, null, 2)
+}
+
+function updateObject(name: string, event: Event) {
+  const target = event.target as HTMLTextAreaElement
+
+  try {
+    updateValue(name, JSON.parse(target.value))
+  } catch {
+    target.value = formatObject(props.modelValue[name])
+  }
+}
 </script>
 
 <template>
@@ -136,6 +150,12 @@ function toggleCheck(name: string, option: string, event: Event) {
     {{ option }}
   </label>
 </div>
+<textarea
+  v-else-if="config.control === 'object'"
+  :id="`control-${name}`"
+  :value="formatObject(modelValue[name])"
+  @change="updateObject(name, $event)"
+/>
     </div>
   </aside>
 </template>
@@ -228,5 +248,17 @@ function toggleCheck(name: string, option: string, event: Event) {
 .range-field span {
   color: #c5d4e8;
   font-size: 12px;
+}
+
+.control-field textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 8px 9px;
+  border: 1px solid #304055;
+  border-radius: 6px;
+  outline: none;
+  color: #e7edf5;
+  background: #0d131c;
+  resize: vertical;
 }
 </style>

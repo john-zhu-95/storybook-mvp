@@ -34,6 +34,10 @@ export default {
       options: ['new', 'beta', 'stable'],
       description: '按钮标签',
     },
+    meta: {
+      control: 'object',
+      description: '附加信息',
+    },
   },
   docs
 }
@@ -47,6 +51,7 @@ export const Default = {
     width: 120,
     scheduled: '2026-12-17',
     tags: ['stable'],
+    meta: {owner: 'design' },
   },
   parameters: {
     background: '#f4f8fb',
@@ -61,7 +66,8 @@ export const Primary = {
     size: 'medium',
     width: 120,
     scheduled: '2026-12-17',
-    tags: ['stable']
+    tags: ['stable'],
+    meta: {owner: 'design' },
   },
 }
 
@@ -69,6 +75,7 @@ export const Minimal = {
   args: {
     width: 120,
     scheduled: '2026-12-17',
-    tags: ['stable']
+    tags: ['stable'],
+    meta: {owner: 'design' },
   },
 }
