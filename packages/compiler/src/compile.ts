@@ -43,6 +43,7 @@ import type {
               ...variant.parameters,
             },
             decorators: meta.decorators ?? [],
+            tags: [...new Set([...(meta.tags ?? []), ...(variant.tags ?? [])])],
           }
         })
     })

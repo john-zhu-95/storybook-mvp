@@ -157,18 +157,24 @@ interface EventLog {
 const eventLogs = ref<EventLog[]>([])
 
 const searchQuery = ref('')
+const selectedTag = ref('')
+
+const storyTags = computed(() => {
+  return [...new Set(stories.flatMap((story) => story.tags ?? []))]
+})
 
 const filteredStories = computed(() => {
   const keyword = searchQuery.value.trim().toLowerCase()
 
-  if (!keyword) {
-    return stories
-  }
-
   return stories.filter((story) => {
-    return `${story.title} ${story.name}`
-      .toLowerCase()
-      .includes(keyword)
+    const matchesKeyword =
+      !keyword ||
+      `${story.title} ${story.name}`.toLowerCase().includes(keyword)
+
+    const matchesTag =
+      !selectedTag.value || (story.tags ?? []).includes(selectedTag.value)
+
+    return matchesKeyword && matchesTag
   })
 })
 
@@ -374,6 +380,24 @@ watch(selectedStoryId, (storyId) => {
     <div class="workspace">
       <aside class="sidebar">
         <input v-model="searchQuery" class="search" placeholder="搜索组件" />
+        <div class="tag-filters">
+  <button
+    type="button"
+    :class="{ active: selectedTag === '' }"
+    @click="selectedTag = ''"
+  >
+    All
+  </button>
+  <button
+    v-for="tag in storyTags"
+    :key="tag"
+    type="button"
+    :class="{ active: selectedTag === tag }"
+    @click="selectedTag = tag"
+  >
+    {{ tag }}
+  </button>
+</div>
 
         <p class="section-title">COMPONENTS</p>
 

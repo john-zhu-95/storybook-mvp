@@ -490,3 +490,25 @@ h2 {
   color: #ffffff;
   background: #c2414b;
 }
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tag-filters button {
+  padding: 4px 8px;
+  border: 1px solid #304055;
+  border-radius: 5px;
+  color: #9baabd;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.tag-filters button.active {
+  color: #ffffff;
+  background: #315f9b;
+}

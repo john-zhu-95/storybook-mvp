@@ -58,10 +58,13 @@ export const Default = {
     scheduled: '2026-12-17',
     tags: ['stable'],
     meta: {owner: 'design' },
+    
   },
   parameters: {
     background: '#f4f8fb',
   },
+  tags: ['stable'],
+
 }
 
 export const Primary = {
@@ -87,4 +90,5 @@ export const Minimal = {
   parameters: {
     layout: 'fullscreen',
   },
+  tags: ['experimental']
 }
