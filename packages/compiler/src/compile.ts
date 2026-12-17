@@ -42,6 +42,7 @@ import type {
               ...meta.parameters,
               ...variant.parameters,
             },
+            decorators: meta.decorators ?? [],
           }
         })
     })

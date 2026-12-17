@@ -9,6 +9,7 @@ export interface StoryModule {
     docs?: string
     source?: string
     parameters?: Record<string, unknown>
+    decorators?: Component[]
   }
 
   [storyName: string]: unknown
@@ -24,6 +25,7 @@ export interface CompiledStory {
   docs?: string
   source?: string
   parameters?: Record<string, unknown>
+  decorators?: Component[]
 }
 
 export interface StoryVariant {

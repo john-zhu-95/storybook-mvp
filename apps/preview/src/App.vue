@@ -6,6 +6,7 @@ import type {
   ComponentEventMessage,
 } from '@storybook-platform/core'
 import { storyManifest } from '@storybook-platform/demo-components'
+import StoryDecorator from './components/StoryDecorator.vue'
 
 const storyId = ref('components/button--default')
 
@@ -148,13 +149,15 @@ onUnmounted(() => {
   <main class="preview-runtime" :class="layoutClass">
     <p class="runtime-label">PREVIEW RUNTIME</p>
 
-    <component
-      v-if="currentComponent"
-      :is="currentComponent"
-      v-bind="args"
-      @click="handleComponentEvent('click')"
-@input="handleComponentEvent('input')"
-    />
+    <StoryDecorator v-if="currentComponent" :decorators="currentStory?.decorators ?? []">
+  <component
+    
+    :is="currentComponent"
+    v-bind="args"
+    @click="handleComponentEvent('click')"
+    @input="handleComponentEvent('input')"
+  />
+</StoryDecorator>
 
     <p v-else class="error-message">
       Story not found: {{ storyId }}

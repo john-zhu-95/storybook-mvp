@@ -1,5 +1,6 @@
 import Button from '../Button.vue'
 import docs from '../docs/Button.md?raw'
+import WithPanel from '../decorators/WithPanel.vue'
 
 export default {
   title: 'Components/Button',
@@ -43,6 +44,7 @@ export default {
     actions: ['click'],
     layout: 'centered',
   },
+  decorators: [WithPanel],
   docs
 }
 
